@@ -1,351 +1,248 @@
 diff --git a/CONTEXT.md b/CONTEXT.md
-index ad6cddc..92119b3 100644
+index 3149e07..8a54564 100644
 --- a/CONTEXT.md
 +++ b/CONTEXT.md
-@@ -198,5 +198,5 @@ Guidelines below are continuously updated from internal code reviews, CodeRabbit
- 125. **Compose Resource Accessor Imports Must Use Full Package Prefix**: In Kotlin Multiplatform Compose Resources, imports MUST explicitly specify the full package prefix (e.g. `import com.inframap.frontend.generated.resources.Res` and `import com.inframap.frontend.generated.resources.<string_name>`). Never use wildcard imports (`import ...resources.*`) which violate ktlint `standard:no-wildcard-imports`, and never omit the root domain (`com.inframap`).
- 126. **Compose Skeleton Shimmer Components Must Use Theme Tokens**: Loading skeletons and shimmer animations MUST derive their linear gradient stops from the design system theme tokens (`MaterialTheme.colorScheme.surfaceContainer` and `outlineSubtle` or `surfaceContainerHigh`) rather than hardcoding static light theme colors (such as `Color.LightGray`), ensuring consistent visual fidelity in dark mode.
- 127. **Network Technical Identifiers Must Use Monospace Font**: All network-specific technical data including IP addresses (IPv4/IPv6), subnet CIDR blocks, MAC addresses, and port numbers MUST be styled using `FontFamily.Monospace` (JetBrains Mono) across inventory tables, detail drawers, empty state samples, chips, and command palette items to ensure tabular alignment and clear legibility of numeric identifiers.
--
--
-+128. **Compose ViewModel Injections Must Be Scoped with `remember` / `currentKoinScope`**: When resolving ViewModels declared as `factory` in Koin within Composable functions, the injection MUST be scoped using `remember { currentKoinScope().get<ViewModel>() }` (or `remember(key) { currentKoinScope().get { parametersOf(key) } }`). Calling `koinInject()` directly inside a Composable body causes a new ViewModel instance to be created on every recomposition, triggering `DisposableEffect(viewModel)` to dispose and cancel active coroutines/scopes repeatedly and creating an infinite recomposition loop that starves input dispatch and freezes loading states.
-+129. **Surface Borders Must Use `border = BorderStroke(...)` Parameter**: Clickable Material3 `Surface(onClick = ...)` composables MUST specify borders via the `border = BorderStroke(...)` constructor parameter rather than `Modifier.border(...)`. Applying `Modifier.border` to a `Surface` causes the border to wrap the outer interactive minimum touch target bounding box (48dp x 48dp) rather than the measured intrinsic shape of the surface, creating visible ghost border boxes around buttons.
-diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/designsystem/TopBar.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/designsystem/TopBar.kt
-index 2528873..7c06c9a 100644
---- a/frontend/src/commonMain/kotlin/com/inframap/frontend/designsystem/TopBar.kt
-+++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/designsystem/TopBar.kt
-@@ -8,8 +8,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
- import androidx.compose.animation.core.tween
- import androidx.compose.animation.fadeIn
- import androidx.compose.animation.fadeOut
-+import androidx.compose.foundation.BorderStroke
- import androidx.compose.foundation.background
--import androidx.compose.foundation.border
- import androidx.compose.foundation.hoverable
- import androidx.compose.foundation.interaction.MutableInteractionSource
- import androidx.compose.foundation.interaction.collectIsHoveredAsState
-@@ -123,13 +123,8 @@ private fun RestartTourButton(onRestartTourClicked: () -> Unit) {
-         onClick = onRestartTourClicked,
-         shape = RoundedCornerShape(8.dp),
-         color = MaterialTheme.colorScheme.surfaceVariant,
--        modifier =
--            Modifier
--                .border(
--                    width = 1.dp,
--                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f),
--                    shape = RoundedCornerShape(8.dp),
--                ).semantics { contentDescription = "Refazer Tour Guiado button" },
-+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
-+        modifier = Modifier.semantics { contentDescription = "Refazer Tour Guiado button" },
-     ) {
-         Row(
-             verticalAlignment = Alignment.CenterVertically,
-@@ -162,14 +157,11 @@ private fun SearchTriggerButton(onSearchClicked: () -> Unit) {
-             onClick = onSearchClicked,
-             shape = RoundedCornerShape(8.dp),
-             color = MaterialTheme.colorScheme.surfaceVariant,
-+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
-             modifier =
-                 Modifier
-                     .hoverable(interactionSource)
--                    .border(
--                        width = 1.dp,
--                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f),
--                        shape = RoundedCornerShape(8.dp),
--                    ).semantics { contentDescription = "Search trigger button" },
-+                    .semantics { contentDescription = "Search trigger button" },
-         ) {
-             Row(
-                 verticalAlignment = Alignment.CenterVertically,
-@@ -251,6 +243,7 @@ private fun SseConnectionBadge(isSseConnected: Boolean) {
-         Surface(
-             shape = RoundedCornerShape(16.dp),
-             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
-             modifier =
-                 Modifier
-                     .hoverable(interactionSource)
-diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/InfraMapApp.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/InfraMapApp.kt
-index 9d0662f..ab96194 100644
---- a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/InfraMapApp.kt
-+++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/InfraMapApp.kt
-@@ -24,7 +24,7 @@ import com.inframap.frontend.ui.onboarding.OnboardingViewModel
- import com.inframap.frontend.ui.splash.SplashEffect
- import com.inframap.frontend.ui.splash.SplashScreen
- import com.inframap.frontend.ui.splash.SplashViewModel
--import org.koin.compose.koinInject
-+import org.koin.compose.currentKoinScope
- 
- @Composable
- fun InfraMapApp() {
-@@ -55,7 +55,8 @@ fun InfraMapApp() {
- 
- @Composable
- private fun SplashRoute(navigator: Navigator) {
--    val viewModel: SplashViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: SplashViewModel = remember { koinScope.get() }
-     SplashScreen()
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-@@ -74,7 +75,8 @@ private fun SplashRoute(navigator: Navigator) {
- 
- @Composable
- private fun LoginRoute(navigator: Navigator) {
--    val viewModel: LoginViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: LoginViewModel = remember { koinScope.get() }
-     val loginState by viewModel.state.collectAsState()
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-@@ -96,7 +98,8 @@ private fun LoginRoute(navigator: Navigator) {
- 
- @Composable
- private fun OnboardingRoute(navigator: Navigator) {
--    val viewModel: OnboardingViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: OnboardingViewModel = remember { koinScope.get() }
-     val onboardingState by viewModel.state.collectAsState()
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/MainScaffold.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/MainScaffold.kt
-index 4336d34..91d9efc 100644
---- a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/MainScaffold.kt
-+++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/app/MainScaffold.kt
-@@ -73,7 +73,7 @@ import com.inframap.frontend.ui.tour.ProductTourViewModel
- import com.inframap.frontend.ui.wizard.SetupWizardActions
- import com.inframap.frontend.ui.wizard.SetupWizardScreen
- import com.inframap.frontend.ui.wizard.SetupWizardViewModel
--import org.koin.compose.koinInject
-+import org.koin.compose.currentKoinScope
- import org.koin.core.parameter.parametersOf
- 
- data class NavItem(
-@@ -101,11 +101,12 @@ fun MainScaffold(
-     isHealthy: Boolean?,
-     onHealthChanged: (Boolean?) -> Unit = {},
- ) {
--    val commandPaletteViewModel: CommandPaletteViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val commandPaletteViewModel: CommandPaletteViewModel = remember { koinScope.get() }
-     val commandPaletteState by commandPaletteViewModel.state.collectAsState()
--    val tourViewModel: ProductTourViewModel = koinInject()
-+    val tourViewModel: ProductTourViewModel = remember { koinScope.get() }
-     val tourState by tourViewModel.state.collectAsState()
--    val onboardingCoordinator: OnboardingCoordinator = koinInject()
-+    val onboardingCoordinator: OnboardingCoordinator = remember { koinScope.get() }
- 
-     DisposableEffect(commandPaletteViewModel) {
-         onDispose { commandPaletteViewModel.clear() }
-@@ -194,7 +195,8 @@ private fun MainScaffoldContent(
-     onRestartTourClicked: () -> Unit,
-     onWizardCompleted: () -> Unit = {},
- ) {
--    val localStorage: LocalStorage = koinInject()
-+    val koinScope = currentKoinScope()
-+    val localStorage: LocalStorage = remember { koinScope.get() }
-     var isNavRailExpanded by remember {
-         mutableStateOf(localStorage.get(KEY_NAVRAIL_COLLAPSED) == null)
-     }
-@@ -355,9 +357,10 @@ private fun DashboardRoute(
-     onWizardCompleted: () -> Unit = {},
-     navigator: Navigator,
- ) {
--    val viewModel: DashboardViewModel = koinInject()
--    val wizardViewModel: SetupWizardViewModel = koinInject()
--    val coordinator: OnboardingCoordinator = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: DashboardViewModel = remember { koinScope.get() }
-+    val wizardViewModel: SetupWizardViewModel = remember { koinScope.get() }
-+    val coordinator: OnboardingCoordinator = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -414,7 +417,8 @@ private fun DashboardRoute(
- 
- @Composable
- private fun DeviceListRoute(navigator: Navigator) {
--    val viewModel: DeviceListViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: DeviceListViewModel = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -444,7 +448,8 @@ private fun DeviceDetailRoute(
-     deviceId: String,
-     navigator: Navigator,
- ) {
--    val viewModel: DeviceDetailViewModel = koinInject { parametersOf(deviceId) }
-+    val koinScope = currentKoinScope()
-+    val viewModel: DeviceDetailViewModel = remember(deviceId) { koinScope.get { parametersOf(deviceId) } }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -468,7 +473,8 @@ private fun DeviceDetailRoute(
- 
- @Composable
- private fun CreateDeviceRoute(navigator: Navigator) {
--    val viewModel: CreateDeviceViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: CreateDeviceViewModel = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -502,7 +508,8 @@ private fun EditDeviceRoute(
-     deviceId: String,
-     navigator: Navigator,
- ) {
--    val viewModel: EditDeviceViewModel = koinInject { parametersOf(deviceId) }
-+    val koinScope = currentKoinScope()
-+    val viewModel: EditDeviceViewModel = remember(deviceId) { koinScope.get { parametersOf(deviceId) } }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -535,7 +542,8 @@ private fun EditDeviceRoute(
- 
- @Composable
- private fun StagingRoute(navigator: Navigator) {
--    val viewModel: StagingViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: StagingViewModel = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -560,7 +568,8 @@ private fun StagingRoute(navigator: Navigator) {
- 
- @Composable
- private fun SubnetsRoute(navigator: Navigator) {
--    val viewModel: SubnetsViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: SubnetsViewModel = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -591,9 +600,10 @@ private fun CreateSubnetRoute(
-     prefilledName: String? = null,
-     navigator: Navigator,
- ) {
-+    val koinScope = currentKoinScope()
-     val viewModel: CreateSubnetViewModel =
--        koinInject {
--            parametersOf(prefilledCidr, prefilledName)
-+        remember(prefilledCidr, prefilledName) {
-+            koinScope.get { parametersOf(prefilledCidr, prefilledName) }
+@@ -202,3 +202,4 @@ Guidelines below are continuously updated from internal code reviews, CodeRabbit
+ 129. **Surface Borders Must Use `border = BorderStroke(...)` Parameter**: Clickable Material3 `Surface(onClick = ...)` composables MUST specify borders via the `border = BorderStroke(...)` constructor parameter rather than `Modifier.border(...)`. Applying `Modifier.border` to a `Surface` causes the border to wrap the outer interactive minimum touch target bounding box (48dp x 48dp) rather than the measured intrinsic shape of the surface, creating visible ghost border boxes around buttons.
+ 130. **SPA Static File Cache Control for Unhashed Entrypoints**: In the SPA handler (`internal/platform/spa`), entry points and unhashed assets (`index.html`, `.js`, `.wasm`, `.json`) MUST be served with `no-cache, must-revalidate` (and `no-cache, no-store, must-revalidate` for `index.html`). Never serve unhashed `.js` or `.wasm` entrypoints with `max-age=31536000, immutable`, which causes browsers to permanently cache old script bundles and fail with 404 when looking for stale hashed WASM chunks on container updates.
+ 131. **Modal Overlays & Focus Traps Must Not Block Root Canvas Views**: Never place full-screen blocking modals or scrim overlays (with `pointerInput { detectTapGestures { } }`) over root dashboards or navigation views when inline alternative components (e.g. `AutoSetupHeroCard`) exist. Avoid placing `.focusable()` wrappers with `focusRequester.requestFocus()` on root containers which disrupt child click hit-testing in Compose WASM, ensure web canvas keydown shortcuts handle browser defaults, and verify all SSE endpoints target `/api/v1/events/stream`.
++132. **Kotlin Multiplatform WASM Exception Handling and Global Browser Keydown Shortcuts**: In Kotlin Multiplatform / WASM, `ApiClient.safeCall` and network dispatchers MUST catch `Throwable` (`catch (e: Throwable)`) rather than `catch (e: Exception)` to ensure JS errors (`JsException`), serialization issues, and runtime WASM traps are safely caught and wrapped as `ApiResult.NetworkError` instead of crashing coroutines unhandled. In ViewModels, async aggregation (`fetchMetrics`) MUST employ defensive error boundaries (`try/catch Throwable`) ensuring `isLoading` always transitions to `false`. Global window shortcuts (such as `Cmd+K`/`Ctrl+K` for command palette) MUST register a native `window.addEventListener('keydown', ...)` on WASM with `preventDefault()` to guarantee key events fire globally regardless of which Compose composable holds active canvas focus.
+diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/data/api/ApiClient.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/data/api/ApiClient.kt
+index dbb1c2b..b20acb2 100644
+--- a/frontend/src/commonMain/kotlin/com/inframap/frontend/data/api/ApiClient.kt
++++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/data/api/ApiClient.kt
+@@ -92,7 +92,7 @@ class ApiClient(
+                     httpStatus = response.status.value,
+                 )
+             }
+-        } catch (e: Exception) {
++        } catch (e: Throwable) {
+             ApiResult.NetworkError(throwable = e)
          }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-@@ -624,7 +634,8 @@ private fun CreateSubnetRoute(
- 
- @Composable
- private fun DiscoveryListRoute(navigator: Navigator) {
--    val viewModel: DiscoveryListViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: DiscoveryListViewModel = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -649,7 +660,8 @@ private fun DiscoveryListRoute(navigator: Navigator) {
- 
- @Composable
- private fun CreateDiscoverySourceRoute(navigator: Navigator) {
--    val viewModel: CreateDiscoverySourceViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: CreateDiscoverySourceViewModel = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-@@ -684,7 +696,8 @@ private fun CreateDiscoverySourceRoute(navigator: Navigator) {
- 
- @Composable
- private fun TopologyRoute(navigator: Navigator) {
--    val viewModel: TopologyViewModel = koinInject()
-+    val koinScope = currentKoinScope()
-+    val viewModel: TopologyViewModel = remember { koinScope.get() }
-     DisposableEffect(viewModel) {
-         onDispose { viewModel.clear() }
-     }
-diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteModal.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteModal.kt
-index aebe700..adbe00c 100644
---- a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteModal.kt
-+++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteModal.kt
-@@ -2,8 +2,8 @@
- 
- package com.inframap.frontend.ui.command
- 
-+import androidx.compose.foundation.BorderStroke
- import androidx.compose.foundation.background
--import androidx.compose.foundation.border
- import androidx.compose.foundation.clickable
- import androidx.compose.foundation.interaction.MutableInteractionSource
- import androidx.compose.foundation.layout.Box
-@@ -133,14 +133,13 @@ private fun CommandPaletteModalContent(
-                 .padding(top = 80.dp, start = 16.dp, end = 16.dp)
-                 .widthIn(max = 640.dp)
-                 .fillMaxWidth()
--                .clip(RoundedCornerShape(16.dp))
--                .border(1.dp, InfraMapBorder, RoundedCornerShape(16.dp))
-                 .clickable(enabled = false, onClick = {})
-                 .onPreviewKeyEvent { event ->
-                     handleKeyEvent(event, actions)
-                 },
-         color = InfraMapSurfaceBg,
-         shape = RoundedCornerShape(16.dp),
-+        border = BorderStroke(1.dp, InfraMapBorder),
-     ) {
-         Column {
-             CommandPaletteSearchHeader(
-diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/topology/DeviceInspectorSheet.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/topology/DeviceInspectorSheet.kt
-index 2a365e1..4a28f89 100644
---- a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/topology/DeviceInspectorSheet.kt
-+++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/topology/DeviceInspectorSheet.kt
-@@ -1,5 +1,6 @@
- package com.inframap.frontend.ui.topology
- 
-+import androidx.compose.foundation.BorderStroke
- import androidx.compose.foundation.background
- import androidx.compose.foundation.border
- import androidx.compose.foundation.layout.Arrangement
-@@ -60,10 +61,10 @@ fun DeviceInspectorSheet(
+ }
+diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteListener.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteListener.kt
+index 32622b1..0fdfb54 100644
+--- a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteListener.kt
++++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/CommandPaletteListener.kt
+@@ -26,6 +26,8 @@ fun CommandPaletteListener(
+     modifier: Modifier = Modifier,
+     content: @Composable () -> Unit,
+ ) {
++    PlatformGlobalShortcuts(onTogglePalette)
++
+     Box(
          modifier =
              modifier
-                 .width(360.dp)
--                .fillMaxHeight()
--                .border(1.dp, InfraMapBorder),
-+                .fillMaxHeight(),
-         color = InfraMapSurfaceBg,
-         shadowElevation = 12.dp,
-+        border = BorderStroke(1.dp, InfraMapBorder),
-     ) {
-         Column(
-             modifier = Modifier.fillMaxHeight(),
-diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/tour/ProductTourOverlay.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/tour/ProductTourOverlay.kt
-index 8c0363c..cebbc4e 100644
---- a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/tour/ProductTourOverlay.kt
-+++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/tour/ProductTourOverlay.kt
-@@ -4,8 +4,8 @@ import androidx.compose.animation.AnimatedContent
- import androidx.compose.animation.fadeIn
- import androidx.compose.animation.fadeOut
- import androidx.compose.animation.togetherWith
-+import androidx.compose.foundation.BorderStroke
- import androidx.compose.foundation.background
--import androidx.compose.foundation.border
- import androidx.compose.foundation.gestures.detectTapGestures
- import androidx.compose.foundation.layout.Arrangement
- import androidx.compose.foundation.layout.Box
-@@ -182,14 +182,8 @@ private fun TourStepContent(step: ProductTourStep) {
-     Surface(
-         shape = RoundedCornerShape(16.dp),
-         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
--        modifier =
--            Modifier
--                .fillMaxWidth()
--                .border(
--                    width = 1.dp,
--                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f),
--                    shape = RoundedCornerShape(16.dp),
--                ),
-+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)),
-+        modifier = Modifier.fillMaxWidth(),
-     ) {
-         Column(modifier = Modifier.padding(20.dp)) {
-             Row(verticalAlignment = Alignment.CenterVertically) {
+diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.kt
+new file mode 100644
+index 0000000..c994c00
+--- /dev/null
++++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.kt
+@@ -0,0 +1,6 @@
++package com.inframap.frontend.ui.command
++
++import androidx.compose.runtime.Composable
++
++@Composable
++expect fun PlatformGlobalShortcuts(onToggleCommandPalette: () -> Unit)
+diff --git a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModel.kt b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModel.kt
+index 9f311c0..ed3658a 100644
+--- a/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModel.kt
++++ b/frontend/src/commonMain/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModel.kt
+@@ -152,64 +152,73 @@ class DashboardViewModel(
+         sseClient?.disconnect()
+     }
+ 
+-    @Suppress("LongMethod")
++    @Suppress("LongMethod", "TooGenericExceptionCaught", "SwallowedException")
+     private suspend fun fetchMetrics() {
+         val generation = metricsGeneration
+-        coroutineScope {
+-            val devicesDeferred = async { getDevicesUseCase(page = 1, perPage = 1) }
+-            val stagingDeferred = async { getStagingDevicesUseCase(page = 1, perPage = 1) }
+-            val healthDeferred = async { getHealthUseCase() }
+-            val sourcesDeferred = async { getDiscoverySourcesUseCase() }
+-            val subnetsDeferred = async { getSubnetsUseCase() }
++        try {
++            coroutineScope {
++                val devicesDeferred = async { getDevicesUseCase(page = 1, perPage = 1) }
++                val stagingDeferred = async { getStagingDevicesUseCase(page = 1, perPage = 1) }
++                val healthDeferred = async { getHealthUseCase() }
++                val sourcesDeferred = async { getDiscoverySourcesUseCase() }
++                val subnetsDeferred = async { getSubnetsUseCase() }
+ 
+-            val devicesResult = devicesDeferred.await()
+-            val stagingResult = stagingDeferred.await()
+-            val healthResult = healthDeferred.await()
+-            val sourcesResult = sourcesDeferred.await()
+-            val subnetsResult = subnetsDeferred.await()
++                val devicesResult = devicesDeferred.await()
++                val stagingResult = stagingDeferred.await()
++                val healthResult = healthDeferred.await()
++                val sourcesResult = sourcesDeferred.await()
++                val subnetsResult = subnetsDeferred.await()
+ 
+-            if (generation != metricsGeneration) return@coroutineScope
++                if (generation != metricsGeneration) return@coroutineScope
+ 
+-            val results = listOf(devicesResult, stagingResult, healthResult, sourcesResult, subnetsResult)
++                val results = listOf(devicesResult, stagingResult, healthResult, sourcesResult, subnetsResult)
+ 
+-            val networkError = results.firstOrNull { it is ApiResult.NetworkError }
+-            if (networkError != null) {
+-                handleMetricsError(
+-                    mapError(networkError, UiText.Resource(Res.string.dashboard_error_load)),
+-                    healthResult,
+-                )
+-                return@coroutineScope
+-            }
++                val networkError = results.firstOrNull { it is ApiResult.NetworkError }
++                if (networkError != null) {
++                    handleMetricsError(
++                        mapError(networkError, UiText.Resource(Res.string.dashboard_error_load)),
++                        healthResult,
++                    )
++                    return@coroutineScope
++                }
+ 
+-            val errorResult = results.firstOrNull { it is ApiResult.Error }
+-            if (errorResult != null) {
+-                handleMetricsError(
+-                    mapError(errorResult, UiText.Resource(Res.string.dashboard_error_load)),
+-                    healthResult,
+-                )
+-                return@coroutineScope
+-            }
++                val errorResult = results.firstOrNull { it is ApiResult.Error }
++                if (errorResult != null) {
++                    handleMetricsError(
++                        mapError(errorResult, UiText.Resource(Res.string.dashboard_error_load)),
++                        healthResult,
++                    )
++                    return@coroutineScope
++                }
+ 
+-            val activeTotal = (devicesResult as? ApiResult.Success)?.data?.total ?: 0L
+-            val stagedTotal = (stagingResult as? ApiResult.Success)?.data?.total ?: 0L
+-            val healthData = (healthResult as? ApiResult.Success)?.data
+-            val sourcesTotal = (sourcesResult as? ApiResult.Success)?.data?.size?.toLong() ?: 0L
+-            val subnetsTotal = (subnetsResult as? ApiResult.Success)?.data?.total ?: 0L
++                val activeTotal = (devicesResult as? ApiResult.Success)?.data?.total ?: 0L
++                val stagedTotal = (stagingResult as? ApiResult.Success)?.data?.total ?: 0L
++                val healthData = (healthResult as? ApiResult.Success)?.data
++                val sourcesTotal = (sourcesResult as? ApiResult.Success)?.data?.size?.toLong() ?: 0L
++                val subnetsTotal = (subnetsResult as? ApiResult.Success)?.data?.total ?: 0L
+ 
++                updateState {
++                    it.copy(
++                        totalActiveDevices = activeTotal,
++                        totalStagedDevices = stagedTotal,
++                        totalSubnets = subnetsTotal,
++                        isSystemHealthy = healthData?.isHealthy,
++                        systemVersion = healthData?.version ?: "",
++                        totalDiscoverySources = sourcesTotal,
++                        isLoading = false,
++                        errorMessage = null,
++                    )
++                }
++
++                if (subnetsTotal == 0L) checkAutoSetup()
++            }
++        } catch (t: Throwable) {
+             updateState {
+                 it.copy(
+-                    totalActiveDevices = activeTotal,
+-                    totalStagedDevices = stagedTotal,
+-                    totalSubnets = subnetsTotal,
+-                    isSystemHealthy = healthData?.isHealthy,
+-                    systemVersion = healthData?.version ?: "",
+-                    totalDiscoverySources = sourcesTotal,
+                     isLoading = false,
+-                    errorMessage = null,
++                    errorMessage = UiText.Resource(Res.string.dashboard_error_load),
+                 )
+             }
+-
+-            if (subnetsTotal == 0L) checkAutoSetup()
+         }
+     }
+ 
+diff --git a/frontend/src/commonTest/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModelTest.kt b/frontend/src/commonTest/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModelTest.kt
+index 250fb55..a331052 100644
+--- a/frontend/src/commonTest/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModelTest.kt
++++ b/frontend/src/commonTest/kotlin/com/inframap/frontend/ui/dashboard/DashboardViewModelTest.kt
+@@ -784,4 +784,21 @@ class DashboardViewModelTest {
+             kotlin.test.assertNotNull(vm.state.value.autoSetup.errorMessage)
+             vm.clear()
+         }
++
++    @Test
++    fun loadDataSetsLoadingFalseOnUnexpectedException() =
++        runTest {
++            val throwingDeviceRepo =
++                FakeDeviceRepository(
++                    onGetDevices = { throw IllegalStateException("Unexpected WASM exception") },
++                )
++
++            val vm = makeVm(deviceRepo = throwingDeviceRepo, scope = this)
++
++            advanceUntilIdle()
++
++            assertFalse(vm.state.value.isLoading)
++            assertNotNull(vm.state.value.errorMessage)
++            vm.clear()
++        }
+ }
+diff --git a/frontend/src/jvmMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.jvm.kt b/frontend/src/jvmMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.jvm.kt
+new file mode 100644
+index 0000000..aa288d7
+--- /dev/null
++++ b/frontend/src/jvmMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.jvm.kt
+@@ -0,0 +1,8 @@
++package com.inframap.frontend.ui.command
++
++import androidx.compose.runtime.Composable
++
++@Composable
++actual fun PlatformGlobalShortcuts(onToggleCommandPalette: () -> Unit) {
++    // Handled via onPreviewKeyEvent on Desktop JVM
++}
+diff --git a/frontend/src/wasmJsMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.wasmJs.kt b/frontend/src/wasmJsMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.wasmJs.kt
+new file mode 100644
+index 0000000..bb1bd5a
+--- /dev/null
++++ b/frontend/src/wasmJsMain/kotlin/com/inframap/frontend/ui/command/PlatformGlobalShortcuts.wasmJs.kt
+@@ -0,0 +1,33 @@
++package com.inframap.frontend.ui.command
++
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.DisposableEffect
++
++@JsFun(
++    """
++function(callback) {
++    var handler = function(e) {
++        if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
++            e.preventDefault();
++            callback();
++        }
++    };
++    window.addEventListener('keydown', handler);
++    return handler;
++}
++""",
++)
++private external fun jsAddGlobalShortcutListener(callback: () -> Unit): JsAny
++
++@JsFun("function(handler) { window.removeEventListener('keydown', handler); }")
++private external fun jsRemoveGlobalShortcutListener(handler: JsAny)
++
++@Composable
++actual fun PlatformGlobalShortcuts(onToggleCommandPalette: () -> Unit) {
++    DisposableEffect(onToggleCommandPalette) {
++        val handler = jsAddGlobalShortcutListener(onToggleCommandPalette)
++        onDispose {
++            jsRemoveGlobalShortcutListener(handler)
++        }
++    }
++}
