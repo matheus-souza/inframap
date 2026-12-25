@@ -18,9 +18,9 @@
     <a href="docs/RELEASE.md"><strong>Release Guide »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/matheussouza/inframap/issues/new?labels=bug">Report Bug</a>
+    <a href="https://github.com/matheus-souza/inframap/issues/new?labels=bug">Report Bug</a>
     &middot;
-    <a href="https://github.com/matheussouza/inframap/issues/new?labels=enhancement">Request Feature</a>
+    <a href="https://github.com/matheus-souza/inframap/issues/new?labels=enhancement">Request Feature</a>
   </p>
   <br />
   <img src="https://img.shields.io/badge/Go-1.26+-bd93f9?style=flat-square&logo=go&logoColor=white" alt="Go Version">
@@ -106,7 +106,7 @@ InfraMap is fully self-contained. A single command spins up the database, automa
 
 1. Clone the repo:
    ```sh
-   git clone https://github.com/matheussouza/inframap.git
+   git clone https://github.com/matheus-souza/inframap.git
    cd inframap
    ```
 
