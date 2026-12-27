@@ -9,7 +9,7 @@
 <br />
 <div align="center">
   <p align="center">
-    The ultimate homelab infrastructure management, automated discovery, and topology mapping engine.
+    Homelab infrastructure management: automated discovery, topology mapping and a versioned inventory.
     <br />
     <a href="docs/DEVELOPMENT.md"><strong>Developer Guide »</strong></a>
     &middot;
@@ -66,9 +66,13 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-InfraMap is an open-source, homelab-first infrastructure management system. It provides automated device discovery, topology mapping, and a strict "Zero Data Loss" inventory system to help you visualize, track, and manage your entire network and service stack.
+| | |
+|---|---|
+| **Problem** | A homelab spreads across Proxmox VE, Docker, UniFi and SNMP devices. The inventory lives in someone's head or in a spreadsheet that is out of date. |
+| **Solution** | One self-hosted binary that discovers devices and services, draws the topology and keeps every change in a versioned, auditable inventory. |
+| **Status** | Work in progress. Release candidates (`v1.0.0-rc`) are published as container images on GHCR. |
 
-Designed specifically for homelabs and small-scale infrastructure, InfraMap integrates seamlessly with providers like Proxmox VE, Docker Engine, UniFi, and SNMP devices to continuously reconcile the state of your network.
+InfraMap is an open-source, homelab-first infrastructure management system. It reconciles the state of your network with providers such as Proxmox VE, Docker Engine, UniFi and SNMP, and never hard-deletes data.
 
 ### Core Principles
 
