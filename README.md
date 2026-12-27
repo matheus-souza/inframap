@@ -70,7 +70,7 @@
 |---|---|
 | **Problem** | A homelab spreads across Proxmox VE, Docker, UniFi and SNMP devices. The inventory lives in someone's head or in a spreadsheet that is out of date. |
 | **Solution** | One self-hosted binary that discovers devices and services, draws the topology and keeps every change in a versioned, auditable inventory. |
-| **Status** | Work in progress. Released as a container image on GHCR. |
+| **Status** | Work in progress. Release candidates (`v1.0.0-rc`) are published as container images on GHCR. |
 
 InfraMap is an open-source, homelab-first infrastructure management system. It reconciles the state of your network with providers such as Proxmox VE, Docker Engine, UniFi and SNMP, and never hard-deletes data.
 
