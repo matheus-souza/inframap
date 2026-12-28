@@ -1,0 +1,3 @@
+# Ignore GitHub configuration & workflows from SAST code scans
+.github/
+docs/

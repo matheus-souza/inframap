@@ -1,6 +1,7 @@
 name: CI Quality Gates
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main, develop ]
   pull_request:
@@ -10,6 +11,24 @@ jobs:
   verify:
     name: Verify Quality Gates
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: inframap
+          POSTGRES_USER: inframap
+          POSTGRES_PASSWORD: inframap_dev_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout repository
@@ -25,7 +44,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.22'
+          go-version: '1.26.x'
           check-latest: true
 
       - name: Check if backend exists
@@ -37,12 +56,67 @@ jobs:
             echo "exists=false" >> $GITHUB_OUTPUT
           fi
 
+      - name: Download Go dependencies
+        if: steps.check_backend.outputs.exists == 'true'
+        run: cd backend && go mod download
+
+      - name: Run Database Migrations
+        if: steps.check_backend.outputs.exists == 'true'
+        env:
+          DATABASE_URL: postgres://inframap:inframap_dev_pass@localhost:5432/inframap?sslmode=disable
+        run: |
+          go install github.com/pressly/goose/v3/cmd/goose@latest
+          cd backend && goose -dir migrations postgres "$DATABASE_URL" up
+
+      - name: Run Backend & E2E Tests with Coverage
+        if: steps.check_backend.outputs.exists == 'true'
+        env:
+          DATABASE_URL: postgres://inframap:inframap_dev_pass@localhost:5432/inframap?sslmode=disable
+        run: |
+          cd backend
+          go test -v -race -coverprofile=coverage.out -covermode=atomic ./...
+          go run scripts/format_coverage.go coverage.out > coverage_formatted.md
+
+      - name: Publish Visual Coverage Report to Job Summary
+        if: steps.check_backend.outputs.exists == 'true'
+        run: cat backend/coverage_formatted.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Post/Update Code Coverage Comment on PR
+        if: github.event_name == 'pull_request' && steps.check_backend.outputs.exists == 'true'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: code-coverage-report
+          path: backend/coverage_formatted.md
+
+      - name: Upload coverage to Codecov
+        if: steps.check_backend.outputs.exists == 'true'
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./backend/coverage.out
+          flags: backend
+          name: inframap-backend-coverage
+          fail_ci_if_error: false
+
       - name: Run golangci-lint
         if: steps.check_backend.outputs.exists == 'true'
         uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.56.2
+          version: v1.64.5
+          # `goinstall` is REQUIRED here, not a leftover. The prebuilt v1.64.5 binary is
+          # built with Go 1.24, and golangci-lint refuses to run when its own build version
+          # is older than the targeted one: "the Go language version (go1.24) used to build
+          # golangci-lint is lower than the targeted Go version (1.25.13)" (exit code 3).
+          # There is no v1.x release built with Go 1.25 -- v1.64.x closed that line -- so
+          # compiling from source with the runner's toolchain is the only way to lint a
+          # go 1.25 module on v1. The cost is real: `go install` pulls the linter and its
+          # whole dependency tree, around 150 modules, on every run, and a single failed
+          # download fails the gate on code that is fine. Re-run the job when that happens.
+          # Removing this needs the golangci-lint v2 migration first (v2 ships binaries
+          # built with a current toolchain, and its config format changed).
+          install-mode: goinstall
           working-directory: ./backend
+          skip-cache: true
 
       - name: Run Go vulnerability check (govulncheck)
         if: steps.check_backend.outputs.exists == 'true'
@@ -50,12 +124,181 @@ jobs:
           go install golang.org/x/vuln/cmd/govulncheck@latest
           cd backend && govulncheck ./...
 
-      - name: Run Backend Tests
-        if: steps.check_backend.outputs.exists == 'true'
-        run: |
-          cd backend && go test -v -race -coverprofile=coverage.out ./...
-
       - name: Build Production Backend Binary
         if: steps.check_backend.outputs.exists == 'true'
+        run: cd backend && CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/api ./cmd/api
+
+  verify-frontend:
+    name: Verify Frontend Quality Gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if frontend exists
+        id: check_frontend
         run: |
-          cd backend && CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/api ./cmd/api
+          if [ -f "frontend/build.gradle.kts" ]; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Set up Java
+        if: steps.check_frontend.outputs.exists == 'true'
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Cache Gradle packages
+        if: steps.check_frontend.outputs.exists == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            frontend/.gradle
+          key: ${{ runner.os }}-gradle-${{ hashFiles('frontend/**/*.gradle.kts', 'frontend/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: ${{ runner.os }}-gradle-
+
+      - name: Run ktlint
+        if: steps.check_frontend.outputs.exists == 'true'
+        run: cd frontend && ./gradlew ktlintCheck
+
+      - name: Run detekt
+        if: steps.check_frontend.outputs.exists == 'true'
+        run: cd frontend && ./gradlew detekt
+
+      - name: Run JVM tests with coverage
+        if: steps.check_frontend.outputs.exists == 'true'
+        run: cd frontend && ./gradlew jvmTest koverXmlReport koverVerify
+
+      - name: Build WASM distribution
+        if: steps.check_frontend.outputs.exists == 'true'
+        run: cd frontend && ./gradlew wasmJsBrowserDistribution
+
+      - name: Upload frontend coverage to Codecov
+        if: steps.check_frontend.outputs.exists == 'true'
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./frontend/build/reports/kover/report.xml
+          flags: frontend
+          name: inframap-frontend-coverage
+          fail_ci_if_error: false
+
+      - name: Upload WASM build artifacts
+        if: steps.check_frontend.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-wasm-dist
+          path: frontend/build/dist/wasmJs/productionExecutable/
+          retention-days: 7
+
+  verify-browser-e2e:
+    name: Browser E2E Quality Gate
+    runs-on: ubuntu-latest
+    needs: [verify, verify-frontend]
+    permissions:
+      contents: read
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: inframap
+          POSTGRES_USER: inframap
+          POSTGRES_PASSWORD: inframap_dev_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+
+      - name: Build Application (Frontend + Backend)
+        run: make build
+
+      - name: Run Database Migrations
+        env:
+          DATABASE_URL: postgres://inframap:inframap_dev_pass@localhost:5432/inframap?sslmode=disable
+        run: |
+          go install github.com/pressly/goose/v3/cmd/goose@latest
+          cd backend && goose -dir migrations postgres "$DATABASE_URL" up
+
+      - name: Install Playwright
+        run: |
+          cd tests/e2e-browser
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        env:
+          DATABASE_URL: postgres://inframap:inframap_dev_pass@localhost:5432/inframap?sslmode=disable
+          INFRAMAP_PORT: 8055
+        run: |
+          cd tests/e2e-browser
+          npx playwright test
+
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-report
+          path: tests/e2e-browser/playwright-report/
+          retention-days: 7
+
+  docker-build:
+    name: Verify Multi-Stage Dockerfile
+    runs-on: ubuntu-latest
+    needs: [verify, verify-frontend, verify-browser-e2e]
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image (verification only)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: inframap:local
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -1,0 +1,556 @@
+<resources>
+    <!-- Common -->
+    <string name="error_network">Network error. Failed to connect to server.</string>
+    <string name="error_generic">An unexpected error occurred.</string>
+    <string name="loading">Loading...</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_close">Close</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_confirm">Confirm</string>
+    <string name="common_refresh">Refresh</string>
+    <string name="common_previous">Previous</string>
+    <string name="common_next">Next</string>
+
+    <!-- Table -->
+    <string name="table_pagination_page">Page %1$d of %2$d</string>
+    <string name="table_pagination_previous">Previous</string>
+    <string name="table_pagination_next">Next</string>
+
+    <!-- Status Badges -->
+    <string name="status_active">Active</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_staged">Staged</string>
+    <string name="status_idle">Idle</string>
+    <string name="status_running">Running</string>
+    <string name="status_partial">Partial</string>
+    <string name="status_error">Error</string>
+    <string name="status_cancelled">Cancelled</string>
+
+    <!-- App -->
+    <string name="app_name">InfraMap</string>
+    <string name="app_tagline">Infrastructure Discovery &amp; Mapping</string>
+    <string name="splash_tagline">Infrastructure Discovery &amp; Mapping</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_subtitle">Infrastructure Overview</string>
+    <string name="dashboard_error_load">Failed to load dashboard metrics.</string>
+    <string name="dashboard_active_devices">Active Devices</string>
+    <string name="dashboard_active_devices_subtitle">Inventory items</string>
+    <string name="dashboard_staged_devices">Staged Devices</string>
+    <string name="dashboard_staged_devices_subtitle">Awaiting verification</string>
+    <string name="dashboard_system_health">System Health</string>
+    <string name="dashboard_health_healthy">Healthy</string>
+    <string name="dashboard_health_degraded">Degraded</string>
+    <string name="dashboard_health_checking">Checking...</string>
+    <string name="dashboard_health_version">Version: %1$s</string>
+    <string name="dashboard_health_core">Core platform</string>
+    <string name="dashboard_discovery_sources">Discovery Sources</string>
+    <string name="dashboard_discovery_sources_subtitle">Configured targets</string>
+    <string name="dashboard_welcome_title">Welcome to InfraMap</string>
+    <string name="dashboard_welcome_subtitle">To get started, register a subnet in the Subnets section and configure a discovery source to scan your network automatically.</string>
+    <string name="dashboard_welcome_cta_subnet">Register Subnet</string>
+    <string name="dashboard_welcome_cta_discovery">Configure Discovery</string>
+    <string name="dashboard_welcome_stage2_title">Subnet configured!</string>
+    <string name="dashboard_welcome_stage2_subtitle">Now configure a discovery source to find your devices automatically.</string>
+    <string name="dashboard_welcome_stage3_title">Discovery source ready!</string>
+    <string name="dashboard_welcome_stage3_subtitle">Trigger a scan to discover and map devices on your network.</string>
+    <string name="dashboard_welcome_cta_trigger_scan">Go to Discovery</string>
+
+    <!-- Login -->
+    <string name="login_title">Login</string>
+    <string name="login_subtitle">Sign in to your instance</string>
+    <string name="login_username">Username</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Sign In</string>
+    <string name="login_signing_in">Signing in...</string>
+    <string name="login_error_credentials">Username and password are required.</string>
+    <string name="login_error_rate_limit">Too many attempts. Please wait before trying again.</string>
+    <string name="login_error_network">Network error. Check your connection.</string>
+
+    <!-- Devices -->
+    <string name="devices_title">Devices</string>
+    <string name="devices_error_load">Failed to load devices.</string>
+    <string name="devices_error_delete">Failed to delete device.</string>
+    <string name="devices_delete_success">Device '%1$s' successfully deleted.</string>
+    <string name="devices_error_load_detail">Failed to load device details.</string>
+    <string name="devices_error_create">Failed to create device.</string>
+    <string name="devices_error_update">Failed to update device.</string>
+    <string name="devices_empty_title">No devices in inventory</string>
+    <string name="devices_empty_subtitle">Devices appear here after being approved from the staging queue, or can be registered manually.</string>
+    <string name="devices_create_button">Register Device</string>
+
+    <!-- Validation -->
+    <string name="validation_hostname_required">Hostname is required.</string>
+    <string name="validation_device_type_required">Device type is required.</string>
+    <string name="validation_hostname_empty">Hostname cannot be empty.</string>
+
+    <!-- Staging -->
+    <string name="staging_title">Staging</string>
+    <string name="staging_header">Staging Queue</string>
+    <string name="staging_subtitle">Unverified devices discovered on the network awaiting approval</string>
+    <string name="staging_error_load">Failed to load staging devices.</string>
+    <string name="staging_approve_success">Device '%1$s' successfully approved.</string>
+    <string name="staging_dismiss_success">Device '%1$s' successfully dismissed.</string>
+    <string name="staging_error_approve">Failed to approve device.</string>
+    <string name="staging_error_dismiss">Failed to dismiss device.</string>
+    <string name="staging_empty_title">No devices in staging queue</string>
+    <string name="staging_empty_subtitle">Automatically discovered devices appear here for review. Configure a discovery source and run a scan to get started.</string>
+    <string name="staging_configure_discovery">Configure Discovery</string>
+    <string name="staging_dismiss_button">Dismiss</string>
+
+    <!-- Subnets -->
+    <string name="subnets_title">Subnets</string>
+    <string name="subnets_error_load">Failed to load subnets.</string>
+    <string name="subnets_error_create">Failed to create subnet.</string>
+    <string name="subnets_detected_interfaces_title">Detected interfaces</string>
+    <string name="subnets_detected_interfaces_subtitle">Network interfaces found on this server. Add as a subnet to start scanning.</string>
+    <string name="subnets_fill_from_interface">Fill from detected interface</string>
+    <string name="subnets_empty_title">No subnets registered</string>
+    <string name="subnets_empty_subtitle">Subnets define the network ranges where automatic device discovery will run.</string>
+    <string name="subnets_create_button">Register Subnet</string>
+    <string name="validation_subnet_name_required">Subnet name is required.</string>
+    <string name="validation_cidr_required">CIDR is required.</string>
+    <string name="validation_cidr_invalid">Invalid CIDR format (ex: 192.168.1.0/24).</string>
+    <string name="validation_vlan_invalid">VLAN ID must be a number between 1 and 4094.</string>
+    <string name="validation_gateway_invalid">Invalid Gateway IP address.</string>
+
+    <!-- Discovery -->
+    <string name="discovery_title">Discovery Sources</string>
+    <string name="discovery_subtitle">Manage automatic network scanning sources</string>
+    <string name="discovery_create_button">+ New Source</string>
+    <string name="discovery_error_load">Failed to load discovery sources.</string>
+    <string name="discovery_error_create">Failed to create discovery source.</string>
+    <string name="discovery_error_delete">Failed to delete discovery source.</string>
+    <string name="discovery_error_trigger">Failed to trigger scan.</string>
+    <string name="discovery_error_run_in_progress">This source is already running. The list refreshes when it finishes.</string>
+    <string name="discovery_run_triggered">Scan triggered successfully.</string>
+    <string name="discovery_empty_title">No discovery sources configured</string>
+    <string name="discovery_empty_subtitle">Discovery sources scan your network automatically to find devices. Create your first source to get started.</string>
+    <string name="discovery_empty_cta">Create Discovery Source</string>
+    <string name="discovery_action_run">Run</string>
+    <string name="discovery_action_delete">Delete</string>
+    <string name="discovery_source_enabled">Source enabled</string>
+    <string name="validation_discovery_name_required">Discovery source name is required.</string>
+    <string name="discovery_type_icmp_sweep">ICMP Ping</string>
+    <string name="discovery_type_arp_sweep">ARP Sweep</string>
+    <string name="discovery_type_mdns">mDNS</string>
+    <string name="discovery_type_proxmox">Proxmox</string>
+    <string name="discovery_type_docker">Docker</string>
+    <string name="discovery_type_unifi">UniFi</string>
+    <string name="collector_section_network">Network Sweep</string>
+    <string name="collector_section_providers">Infrastructure Providers</string>
+    <string name="discovery_validation_collector_required">Select at least one discovery collector.</string>
+    <string name="collector_multi_selection_hint">Select one or more collectors to run for this discovery source</string>
+    <string name="discovery_collectors_label">Discovery Collectors</string>
+    <string name="collector_name_icmp_sweep">ICMP Ping</string>
+    <string name="collector_name_arp_sweep">ARP Sweep</string>
+    <string name="collector_name_mdns">mDNS / Bonjour</string>
+    <string name="collector_name_reverse_dns">Reverse DNS</string>
+    <string name="collector_name_snmp">SNMP</string>
+    <string name="collector_name_proxmox">Proxmox VE</string>
+    <string name="collector_name_docker">Docker</string>
+    <string name="collector_name_unifi">UniFi</string>
+    <string name="create_discovery_source_subtitle">Configure a source for automatic network discovery</string>
+    <string name="create_discovery_source_name_label">Source Name</string>
+    <string name="create_discovery_source_cidr_label">Target CIDR (e.g. 192.168.1.0/24)</string>
+    <string name="create_discovery_source_schedule_label">Schedule</string>
+    <string name="create_discovery_source_enabled_label">Source enabled</string>
+    <string name="create_discovery_source_submit">Create Source</string>
+    <string name="create_discovery_source_submitting">Creating...</string>
+    <string name="schedule_preset_manual">Manual</string>
+    <string name="schedule_preset_5min">5 min</string>
+    <string name="schedule_preset_15min">15 min</string>
+    <string name="schedule_preset_1hour">1 hour</string>
+    <string name="schedule_preset_6hours">6 hours</string>
+    <string name="schedule_preset_daily">Daily</string>
+    <string name="schedule_preset_custom">Custom</string>
+    <string name="schedule_custom_cron_label">Cron Expression</string>
+    <string name="schedule_custom_cron_helper">5-field cron format</string>
+
+    <!-- Auth / Onboarding -->
+    <string name="onboarding_title">Initial Setup</string>
+    <string name="onboarding_subtitle">Create your admin account</string>
+    <string name="onboarding_full_name">Full Name</string>
+    <string name="onboarding_email">Email</string>
+    <string name="onboarding_username">Username</string>
+    <string name="onboarding_password">Password</string>
+    <string name="onboarding_password_hint">Must be at least 12 characters</string>
+    <string name="onboarding_confirm_password">Confirm Password</string>
+    <string name="onboarding_button">Complete Setup</string>
+    <string name="onboarding_setting_up">Setting up...</string>
+    <string name="validation_username_min">Username must be at least 3 characters.</string>
+    <string name="validation_email_invalid">Email must contain @.</string>
+    <string name="validation_password_min">Password must be at least 12 characters.</string>
+    <string name="validation_password_mismatch">Passwords do not match.</string>
+    <string name="onboarding_error_generic">Initial setup failed.</string>
+
+    <!-- Topology -->
+    <string name="topology_title">Network Topology</string>
+    <string name="topology_subtitle">Interactive force-directed graph view</string>
+    <string name="topology_empty">No devices discovered yet</string>
+    <string name="topology_empty_title">Empty Topology</string>
+    <string name="topology_empty_subtitle">The topology map is generated from inventory devices. Register or configure a discovery source to visualize connections.</string>
+    <string name="topology_configure_discovery">Configure Discovery Source</string>
+    <string name="topology_reset_view">Reset View</string>
+    <string name="topology_refresh">Refresh</string>
+    <string name="topology_retry">Retry</string>
+    <string name="topology_close">Close</string>
+    <string name="topology_error_load">Failed to load network topology.</string>
+    <string name="topology_preview_router">Preview-Router</string>
+    <string name="topology_preview_switch">Preview-Switch</string>
+    <string name="topology_preview_server">Preview-Server</string>
+    <string name="topology_toolbar_pointer_mode">Pointer / Select Mode</string>
+    <string name="topology_toolbar_hand_mode">Hand / Pan Mode</string>
+    <string name="topology_toolbar_zoom_out">Zoom Out</string>
+    <string name="topology_toolbar_zoom_in">Zoom In</string>
+    <string name="topology_toolbar_reset_zoom">Reset Zoom to Fit</string>
+    <string name="topology_toolbar_toggle_subnets">Toggle Subnet Grouping</string>
+    <string name="topology_toolbar_auto_layout">Force-Directed Auto-Layout</string>
+    <string name="topology_inspector_node_id">ID: %1$s</string>
+    <string name="topology_inspector_close_sheet">Close Inspector Sheet</string>
+    <string name="topology_inspector_network_identity">Network Identity</string>
+    <string name="topology_inspector_hostname">Hostname</string>
+    <string name="topology_inspector_ip_address">IP Address</string>
+    <string name="topology_inspector_mac_address">MAC Address</string>
+    <string name="topology_inspector_subnet_id">Subnet ID</string>
+    <string name="topology_inspector_specs_status">Device Specs &amp; Status</string>
+    <string name="topology_inspector_device_type">Device Type</string>
+    <string name="topology_inspector_status">Status</string>
+    <string name="topology_inspector_interfaces_health">Active Interfaces &amp; Health</string>
+    <string name="topology_inspector_interfaces">Interfaces</string>
+    <string name="topology_inspector_interfaces_sample">eth0 (active), eth1 (standby)</string>
+    <string name="topology_inspector_icmp_latency">ICMP Ping Latency</string>
+    <string name="topology_inspector_discovery_provenance">Discovery Provenance</string>
+    <string name="topology_inspector_discovery_provenance_value">SNMP v2c / LLDP Discovery</string>
+    <string name="topology_inspector_trigger_scan">Trigger Active Scan</string>
+    <string name="topology_inspector_edit_metadata">Edit Metadata</string>
+    <string name="topology_inspector_edit_device_metadata">Edit Device Metadata</string>
+
+    <!-- Dashboard Auto-Setup -->
+    <string name="dashboard_auto_setup_title">Local Networks Detected</string>
+    <string name="dashboard_auto_setup_desc">We detected active network interfaces on the server. Configure automated discovery with 1 click.</string>
+    <string name="dashboard_auto_setup_start">Configure &amp; Start Scan</string>
+    <string name="dashboard_auto_setup_manual">Manual Setup</string>
+    <string name="dashboard_auto_setup_dismiss">Not now</string>
+    <string name="dashboard_auto_setup_creating_subnets">Creating subnets...</string>
+    <string name="dashboard_auto_setup_creating_sources">Configuring discovery...</string>
+    <string name="dashboard_auto_setup_scanning">Scanning active networks...</string>
+    <string name="dashboard_auto_setup_completed">Scan complete! %1$d devices found.</string>
+    <string name="dashboard_auto_setup_view_staging">View in Staging Queue</string>
+
+    <!-- Command Palette -->
+    <string name="command_palette_category_acoes">Quick Actions</string>
+    <string name="command_palette_category_dispositivos">Devices</string>
+    <string name="command_palette_category_subredes">Subnets</string>
+    <string name="command_palette_category_navegacao">Navigation</string>
+    <string name="command_palette_search_placeholder">Search devices, subnets, actions...</string>
+    <string name="command_palette_close_label">Close command palette</string>
+    <string name="command_palette_empty">No items available.</string>
+    <string name="command_palette_empty_query">No results found for "%1$s"</string>
+
+    <!-- Dynamic Titles -->
+    <string name="device_detail_title">Device Detail</string>
+    <string name="create_device_title">New Device</string>
+    <string name="edit_device_title">Edit Device</string>
+    <string name="create_subnet_title">New Subnet</string>
+    <string name="create_discovery_source_title">New Discovery Source</string>
+
+
+    <!-- TopBar -->
+    <string name="topbar_system_healthy">System healthy</string>
+    <string name="topbar_system_unhealthy">System unhealthy</string>
+    <string name="topbar_restart_tour">Restart Guided Tour</string>
+    <string name="topbar_restart_tour_button_cd">Restart Guided Tour</string>
+    <string name="topbar_tour_icon_cd">Tour icon</string>
+    <string name="topbar_search_placeholder">Search...</string>
+    <string name="topbar_search_button_cd">Search trigger button</string>
+    <string name="topbar_search_icon_cd">Search icon</string>
+    <string name="topbar_search_tooltip">Search infrastructure (Cmd+K / Ctrl+K)</string>
+    <string name="topbar_search_shortcut_cd">Search shortcut key K</string>
+    <string name="topbar_search_shortcut_icon_cd">Key shortcut icon</string>
+    <string name="topbar_sse_live">Live SSE</string>
+    <string name="topbar_sse_disconnected">Disconnected</string>
+    <string name="topbar_sse_status_connected">SSE Status: Connected</string>
+    <string name="topbar_sse_status_disconnected">SSE Status: Disconnected</string>
+    <string name="topbar_sse_tooltip_active">Real-time SSE connection active</string>
+    <string name="topbar_sse_tooltip_disconnected">Real-time SSE disconnected</string>
+
+    <!-- NavRail -->
+    <string name="navrail_collapse_menu">Collapse menu</string>
+    <string name="navrail_expand_menu">Expand menu</string>
+
+    <!-- Staging Screen -->
+    <string name="staging_dismiss_error_prefix">Error dismissing: %1$s\n\nDo you want to retry?</string>
+    <string name="staging_dismiss_confirm_message">Are you sure you want to dismiss device '%1$s' from the staging queue?</string>
+    <string name="staging_dismiss_dialog_title">Dismiss Staged Device</string>
+    <string name="staging_dismiss_processing">Dismissing...</string>
+    <string name="staging_dismiss_action">Dismiss</string>
+    <string name="staging_retry">Try Again</string>
+    <string name="staging_col_hostname">Hostname</string>
+    <string name="staging_col_ip">IP Address</string>
+    <string name="staging_col_mac">MAC</string>
+    <string name="staging_col_type">Type</string>
+    <string name="staging_col_status">Status</string>
+    <string name="staging_col_actions">Actions</string>
+    <string name="staging_action_processing">Processing...</string>
+    <string name="staging_action_approve">Approve</string>
+    <string name="staging_tag_previously_deleted">Previously Deleted</string>
+    <string name="staging_value_empty">-</string>
+
+    <!-- Device List Screen -->
+    <string name="devices_search_placeholder">Search by hostname...</string>
+    <string name="devices_delete_dialog_title">Delete Device</string>
+    <string name="devices_delete_confirm_message">Are you sure you want to delete device '%1$s'? This action marks the device as deleted.</string>
+    <string name="devices_delete_error_retry">Error deleting: %1$s\n\nDo you want to retry?</string>
+    <string name="devices_delete_processing">Deleting...</string>
+    <string name="devices_delete_action">Delete</string>
+    <string name="devices_subtitle">Manage network infrastructure assets</string>
+    <string name="devices_new_button">+ New Device</string>
+    <string name="devices_retry">Try Again</string>
+    <string name="devices_col_hostname">Hostname</string>
+    <string name="devices_col_ip">IP</string>
+    <string name="devices_col_type">Type</string>
+    <string name="devices_col_status">Status</string>
+    <string name="devices_col_actions">Actions</string>
+    <string name="devices_action_view">View</string>
+    <string name="devices_action_edit">Edit</string>
+    <string name="devices_action_delete">Delete</string>
+
+    <!-- Device Detail Screen -->
+    <string name="device_detail_delete_dialog_title">Delete Device</string>
+    <string name="device_detail_delete_confirm">Are you sure you want to delete device '%1$s'?</string>
+    <string name="device_detail_delete_processing">Deleting...</string>
+    <string name="device_detail_delete_action">Delete</string>
+    <string name="device_detail_back">Back</string>
+    <string name="device_detail_edit">Edit</string>
+    <string name="device_detail_id">ID: %1$s</string>
+    <string name="device_detail_main_info">Main Information</string>
+    <string name="device_detail_hostname">Hostname</string>
+    <string name="device_detail_ip">IP Address</string>
+    <string name="device_detail_mac">MAC Address</string>
+    <string name="device_detail_type">Device Type</string>
+    <string name="device_detail_status">Status</string>
+    <string name="device_detail_hardware">Hardware &amp; Manufacturer</string>
+    <string name="device_detail_manufacturer">Manufacturer</string>
+    <string name="device_detail_model">Model</string>
+    <string name="device_detail_serial">Serial Number</string>
+    <string name="device_detail_created_at">Created at</string>
+    <string name="device_detail_updated_at">Updated at</string>
+    <string name="device_detail_metadata">Metadata</string>
+
+    <!-- Create / Edit Device Screens -->
+    <string name="create_device_header_title">New Device</string>
+    <string name="create_device_header_subtitle">Register a new asset in the network inventory</string>
+    <string name="create_device_form_title">Device Details</string>
+    <string name="create_device_hostname_label">Hostname</string>
+    <string name="create_device_ip_label">IP Address (e.g. 192.168.1.1)</string>
+    <string name="create_device_mac_label">MAC Address (e.g. 00:11:22:33:44:55)</string>
+    <string name="create_device_type_label">Device Type</string>
+    <string name="create_device_custom_type">Other</string>
+    <string name="create_device_custom_type_label">Custom Type</string>
+    <string name="create_device_custom_type_placeholder">e.g. load_balancer</string>
+    <string name="create_device_submit_button">Save Device</string>
+    <string name="create_device_back_button">Back</string>
+    <string name="create_device_cancel_button">Cancel</string>
+    <string name="device_type_router">Router</string>
+    <string name="device_type_switch">Switch</string>
+    <string name="device_type_server">Server</string>
+    <string name="device_type_firewall">Firewall</string>
+    <string name="device_type_access_point">Access Point</string>
+    <string name="device_type_iot">IoT</string>
+    <string name="device_type_host">Host</string>
+    <string name="device_type_other">Other</string>
+    <string name="edit_device_header_title">Edit Device</string>
+    <string name="edit_device_header_subtitle">Update network asset ID: %1$s</string>
+    <string name="edit_device_form_title">Device Details</string>
+    <string name="edit_device_submit_button">Save Changes</string>
+    <string name="ip_assignment_label">IP assignment</string>
+    <string name="ip_assignment_unknown">Unknown</string>
+    <string name="ip_assignment_dynamic">Dynamic DHCP</string>
+    <string name="ip_assignment_reserved">DHCP reservation</string>
+    <string name="ip_assignment_static">Static</string>
+    <string name="edit_device_status_label">Status</string>
+    <string name="edit_device_status_active">Active</string>
+    <string name="edit_device_status_inactive">Inactive</string>
+    <string name="edit_device_status_maintenance">Maintenance</string>
+
+    <!-- Discovery List Screen -->
+    <string name="discovery_new_button">+ New Source</string>
+    <string name="discovery_delete_dialog_title">Delete Discovery Source</string>
+    <string name="discovery_delete_confirm_message">Are you sure you want to delete source '%1$s'? Associated schedules will be removed.</string>
+    <string name="discovery_col_name">Name</string>
+    <string name="discovery_col_type">Type</string>
+    <string name="discovery_col_cidr">CIDR</string>
+    <string name="discovery_targets_more">+%1$d</string>
+    <string name="discovery_targets_label">Scan targets</string>
+    <string name="discovery_targets_add_subnet">Add registered subnets</string>
+    <string name="discovery_targets_add_cidr">Add CIDR</string>
+    <string name="discovery_targets_host_count">%1$d of %2$d addresses</string>
+    <string name="discovery_target_subnet_deleted">Subnet deleted — remove this target</string>
+    <string name="discovery_target_remove">Remove target %1$s</string>
+    <string name="error_targets_required">Add at least one target for the network sweep.</string>
+    <string name="error_target_invalid">Invalid CIDR: use an IPv4 block no larger than /16 (e.g. 192.168.1.0/24).</string>
+    <string name="error_targets_overlap">This target is equal to or overlaps another target of the source.</string>
+    <string name="error_targets_too_large">The targets add up to more than 65,536 addresses, the limit for one source.</string>
+    <string name="error_targets_too_many">A source can hold at most 32 targets.</string>
+    <string name="error_target_subnet_not_found">A target points to a subnet that no longer exists. Remove it to save.</string>
+    <string name="discovery_col_schedule">Schedule</string>
+    <string name="discovery_col_status">Status</string>
+    <string name="discovery_col_actions">Actions</string>
+    <string name="discovery_action_execute">Run</string>
+    <string name="discovery_schedule_manual">Manual</string>
+
+    <!-- Subnets & Create Subnet Screens -->
+    <string name="subnets_subtitle">Manage network ranges and scan settings</string>
+    <string name="subnets_new_button">+ New Subnet</string>
+    <string name="subnets_col_name">Name</string>
+    <string name="subnets_col_cidr">CIDR</string>
+    <string name="subnets_col_vlan">VLAN ID</string>
+    <string name="subnets_col_gateway">Gateway</string>
+    <string name="subnets_col_auto_discovery">Auto-Discovery</string>
+    <string name="subnets_col_description">Description</string>
+    <string name="subnets_detected_interfaces_desc">Network interfaces found on this server. Add as a subnet to start scanning.</string>
+    <string name="subnets_detected_interface_add">Add</string>
+    <string name="create_subnet_header_title">New Subnet</string>
+    <string name="create_subnet_header_subtitle">Register a new subnet range for segmentation and asset scanning</string>
+    <string name="create_subnet_name_label">Subnet Name</string>
+    <string name="create_subnet_cidr_label">CIDR (e.g. 192.168.1.0/24)</string>
+    <string name="create_subnet_vlan_label">VLAN ID (Optional)</string>
+    <string name="create_subnet_gateway_label">Gateway IP (Optional)</string>
+    <string name="create_subnet_description_label">Description (Optional)</string>
+    <string name="create_subnet_discovery_toggle">Enable Automatic Discovery Scanning</string>
+    <string name="create_subnet_suggestions_toggle">Fill from detected interface</string>
+    <string name="create_subnet_submitting">Creating...</string>
+    <string name="create_subnet_submit">Create Subnet</string>
+
+    <!-- Design System Chips -->
+    <string name="chip_integration_coming_soon">Coming soon</string>
+
+    <!-- T07: Multi-provider form and connection test -->
+    <string name="provider_section_config">Provider Configuration</string>
+    <string name="provider_credential_label">Use stored credential</string>
+    <string name="provider_credential_none">Enter credentials for this plan</string>
+    <string name="provider_field_proxmox_api_url">API URL</string>
+    <string name="provider_field_proxmox_token_id">Token ID</string>
+    <string name="provider_field_proxmox_token_secret">Token Secret</string>
+    <string name="provider_field_proxmox_tls_verify">Verify TLS certificate</string>
+    <string name="provider_field_docker_socket_path">Socket path</string>
+    <string name="provider_field_docker_tcp_url">TCP URL</string>
+    <string name="provider_field_docker_tls_ca">CA Certificate (TLS)</string>
+    <string name="provider_field_docker_tls_cert">Client Certificate (TLS)</string>
+    <string name="provider_field_docker_tls_key">Client Key (TLS)</string>
+    <string name="provider_test_connection">Test connection</string>
+    <string name="provider_test_connection_testing">Testing…</string>
+    <string name="provider_test_connection_ok">Connection established</string>
+    <string name="provider_test_connection_failed">Could not connect</string>
+    <string name="provider_validation_field_required">Fill in required provider fields.</string>
+    <string name="provider_validation_docker_endpoint_required">Provide Docker socket path or TCP URL.</string>
+    <string name="provider_docker_endpoint_hint">Fill socket path for local daemon, or TCP URL for remote.</string>
+
+    <!-- T08: Power state and containerization in topology -->
+    <string name="power_state_running">Running</string>
+    <string name="power_state_stopped">Stopped</string>
+    <string name="power_state_paused">Paused</string>
+    <string name="topology_hosted_on">Hosted on</string>
+    <string name="topology_inspector_power_state">Power state</string>
+    <string name="device_detail_power_state">Power state</string>
+    <string name="subnet_chips_empty">No registered subnets for suggestions.</string>
+
+    <!-- Collector and Provider Tooltips -->
+    <string name="tooltip_collector_icmp">Sends pings to each address in the range and records responses. Fast, but firewalled hosts may not appear.</string>
+    <string name="tooltip_collector_arp">Queries ARP table to discover devices by physical address. Local network only.</string>
+    <string name="tooltip_collector_mdns">Listens for service announcements on the local network. Discovers self-identifying devices like printers, TVs, and NAS.</string>
+    <string name="tooltip_collector_reverse_dns">Queries DNS to resolve each discovered IP to a hostname.</string>
+    <string name="tooltip_collector_snmp">Queries switches, routers, and servers exposing SNMP for name, model, and interfaces.</string>
+    <string name="tooltip_provider_proxmox">Connects to Proxmox API and imports cluster nodes, QEMU VMs, and LXC containers with CPU, memory, and power state.</string>
+    <string name="tooltip_provider_docker">Connects to Docker daemon and imports host and all containers, including stopped ones, with ports and networks.</string>
+
+    <!-- Form Drafts -->
+    <string name="draft_restored_notice">Previous draft restored automatically.</string>
+    <string name="draft_restored_notice_secrets">Draft restored. For security, secrets and keys were not saved and must be re-entered.</string>
+    <string name="provider_tab_has_errors">Contains errors</string>
+    <string name="legend_required_fields">Fields marked with * are required.</string>
+
+    <!-- Danger Zone & Impact Dialog & Overflow Menu -->
+    <string name="danger_zone_title">Danger Zone</string>
+    <string name="danger_zone_delete_button">Delete %1$s</string>
+    <string name="danger_zone_device_description">This device will be moved to deleted state. It will no longer be actively monitored.</string>
+    <string name="danger_zone_subnet_description">This subnet will be removed from active listings. Discovered devices and IPs will not be deleted.</string>
+    <string name="danger_zone_discovery_source_description">This discovery source will be removed from active listings. Discovered devices will remain in inventory.</string>
+    <string name="impact_dialog_title">Confirm Deletion</string>
+    <string name="impact_dialog_affected_devices">%1$d affected device(s)</string>
+    <string name="impact_dialog_collectors_halted">%1$d collector(s) will be stopped</string>
+    <string name="impact_dialog_confirm_button">Confirm Deletion</string>
+    <string name="impact_dialog_cancel_button">Cancel</string>
+    <string name="impact_dialog_loading">Calculating impact…</string>
+    <string name="row_overflow_menu_content_description">More options</string>
+    <string name="row_overflow_menu_edit">Edit</string>
+    <string name="row_overflow_menu_delete">Delete</string>
+
+    <!-- Edit Subnet -->
+    <string name="edit_subnet_title">Edit Subnet</string>
+    <string name="edit_subnet_header_title">Edit Subnet</string>
+    <string name="edit_subnet_header_subtitle">Modify subnet CIDR parameters and discovery settings</string>
+    <string name="edit_subnet_form_title">Subnet Details</string>
+    <string name="edit_subnet_submit_button">Save Changes</string>
+    <string name="edit_subnet_submitting">Saving…</string>
+    <string name="edit_subnet_error_load">Failed to load subnet.</string>
+    <string name="edit_subnet_error_update">Failed to update subnet.</string>
+    <string name="error_subnet_conflict">Subnet conflict: an active subnet already exists with this range.</string>
+    <string name="error_gateway_not_contained">Gateway IP must belong to the specified CIDR block.</string>
+    <string name="edit_subnet_impact_title">CIDR Block Impact Warning</string>
+    <string name="edit_subnet_impact_warning">Changing the CIDR range will leave %1$d device(s) outside the new subnet. Do you wish to proceed?</string>
+    <string name="delete_subnet_dialog_title">Delete Subnet</string>
+    <string name="delete_subnet_confirm_message">Are you sure you want to delete subnet "%1$s"? This action will remove the subnet from active listings.</string>
+    <string name="delete_subnet_impact_devices">%1$d contained device(s)</string>
+    <string name="delete_subnet_impact_edges">%1$d linked topology edge(s)</string>
+    <string name="delete_subnet_impact_sources">%1$d discovery source(s) scanning this subnet: %2$s. The sources are kept and this target will be skipped on their next runs.</string>
+    <string name="delete_subnet_success">Subnet "%1$s" successfully deleted.</string>
+    <string name="delete_subnet_error">Failed to delete subnet.</string>
+
+    <!-- Edit Discovery Source -->
+    <string name="edit_discovery_source_title">Edit Discovery Source</string>
+    <string name="edit_discovery_source_header_title">Edit Discovery Source</string>
+    <string name="edit_discovery_source_header_subtitle">Modify discovery source parameters and credentials</string>
+    <string name="edit_discovery_source_form_title">Source Configuration</string>
+    <string name="edit_discovery_source_name_label">Source Name</string>
+    <string name="edit_discovery_source_schedule_label">Cron Schedule (Optional)</string>
+    <string name="edit_discovery_source_secret_hint">Leave blank to preserve current credential</string>
+    <string name="edit_discovery_source_secret_configured">Credential already configured</string>
+    <string name="edit_discovery_source_target_changed_warning">Target host/URL changed. Please re-enter the credential to confirm.</string>
+    <string name="error_secret_required_on_target_change">Target host/URL changed. Please re-enter credentials to continue.</string>
+    <string name="edit_discovery_source_submit_button">Save Changes</string>
+    <string name="edit_discovery_source_submitting">Saving…</string>
+    <string name="edit_discovery_source_success">Discovery source updated successfully.</string>
+    <string name="edit_discovery_source_error_update">Failed to update discovery source.</string>
+    <string name="edit_discovery_source_error_load">Failed to load discovery source.</string>
+    <string name="edit_discovery_source_test_unsaved_warning">Save changes to test the updated configuration</string>
+    <string name="device_discovery_source_inactive">Inactive source</string>
+    <string name="delete_discovery_source_dialog_title">Delete Discovery Source</string>
+    <string name="delete_discovery_source_confirm_message">Are you sure you want to delete source "%1$s"? Its collectors and schedules will be deactivated.</string>
+    <string name="delete_discovery_source_impact_collectors">%1$d collector(s) to deactivate</string>
+    <string name="delete_discovery_source_impact_devices">%1$d associated device(s)</string>
+    <string name="delete_discovery_source_success">Discovery source "%1$s" successfully deleted.</string>
+    <string name="delete_discovery_source_error">Failed to delete discovery source.</string>
+    <string name="error_credential_in_use">This credential is in use by %1$d active discovery source(s).</string>
+    <string name="subnet_addresses_title">Address map</string>
+    <string name="subnet_addresses_hint">Each tile is an address of the subnet (last octet). Select one to see what holds it.</string>
+    <string name="subnet_addresses_free">Free</string>
+    <string name="subnet_addresses_in_use">In use</string>
+    <string name="subnet_addresses_reserved">Reserved</string>
+    <string name="subnet_addresses_conflict">Conflicts</string>
+    <string name="subnet_addresses_gateway">Subnet gateway</string>
+    <string name="subnet_addresses_nobody">No device holds this address.</string>
+    <string name="subnet_addresses_error_load">Could not load the address map.</string>
+
+    <string name="dns_records_title">DNS Records</string>
+    <string name="dns_records_subtitle">DNS records (A and CNAME) for the local network.</string>
+    <string name="dns_records_empty">No DNS records found.</string>
+    <string name="dns_records_loading">Loading DNS records…</string>
+    <string name="dns_records_error_load">Failed to load DNS records.</string>
+</resources>
+
+
+
+

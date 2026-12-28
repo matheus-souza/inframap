@@ -1,0 +1,553 @@
+<resources>
+    <!-- Common -->
+    <string name="error_network">Erro de rede. Não foi possível conectar ao servidor.</string>
+    <string name="error_generic">Ocorreu um erro inesperado.</string>
+    <string name="loading">Carregando...</string>
+    <string name="common_retry">Tentar Novamente</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_confirm">Confirmar</string>
+    <string name="common_refresh">Atualizar</string>
+    <string name="common_previous">Anterior</string>
+    <string name="common_next">Próximo</string>
+
+    <!-- Table -->
+    <string name="table_pagination_page">Página %1$d de %2$d</string>
+    <string name="table_pagination_previous">Anterior</string>
+    <string name="table_pagination_next">Próximo</string>
+
+    <!-- Status Badges -->
+    <string name="status_active">Ativo</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_staged">Staged</string>
+    <string name="status_idle">Ociosa</string>
+    <string name="status_running">Em execução</string>
+    <string name="status_partial">Parcial</string>
+    <string name="status_error">Erro</string>
+    <string name="status_cancelled">Cancelada</string>
+
+    <!-- App -->
+    <string name="app_name">InfraMap</string>
+    <string name="app_tagline">Descoberta e Mapeamento de Infraestrutura</string>
+    <string name="splash_tagline">Descoberta e Mapeamento de Infraestrutura</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_subtitle">Visão Geral da Infraestrutura</string>
+    <string name="dashboard_error_load">Falha ao carregar métricas do dashboard.</string>
+    <string name="dashboard_active_devices">Dispositivos Ativos</string>
+    <string name="dashboard_active_devices_subtitle">No inventário</string>
+    <string name="dashboard_staged_devices">Dispositivos em Staging</string>
+    <string name="dashboard_staged_devices_subtitle">Aguardando verificação</string>
+    <string name="dashboard_system_health">Saúde do Sistema</string>
+    <string name="dashboard_health_healthy">Saudável</string>
+    <string name="dashboard_health_degraded">Degradado</string>
+    <string name="dashboard_health_checking">Verificando...</string>
+    <string name="dashboard_health_version">Versão: %1$s</string>
+    <string name="dashboard_health_core">Plataforma principal</string>
+    <string name="dashboard_discovery_sources">Fontes de Descoberta</string>
+    <string name="dashboard_discovery_sources_subtitle">Alvos configurados</string>
+    <string name="dashboard_welcome_title">Bem-vindo ao InfraMap</string>
+    <string name="dashboard_welcome_subtitle">Para começar, cadastre uma subrede na seção Subredes e configure uma fonte de descoberta para escanear sua rede automaticamente.</string>
+    <string name="dashboard_welcome_cta_subnet">Cadastrar Sub-rede</string>
+    <string name="dashboard_welcome_cta_discovery">Configurar Descoberta</string>
+    <string name="dashboard_welcome_stage2_title">Sub-rede configurada!</string>
+    <string name="dashboard_welcome_stage2_subtitle">Agora configure uma fonte de descoberta para encontrar seus dispositivos automaticamente.</string>
+    <string name="dashboard_welcome_stage3_title">Fonte de descoberta pronta!</string>
+    <string name="dashboard_welcome_stage3_subtitle">Dispare uma varredura para descobrir e mapear os dispositivos da sua rede.</string>
+    <string name="dashboard_welcome_cta_trigger_scan">Ir para Descoberta</string>
+
+    <!-- Login -->
+    <string name="login_title">Login</string>
+    <string name="login_subtitle">Acesse sua instância</string>
+    <string name="login_username">Usuário</string>
+    <string name="login_password">Senha</string>
+    <string name="login_button">Entrar</string>
+    <string name="login_signing_in">Entrando...</string>
+    <string name="login_error_credentials">Usuário e senha são obrigatórios.</string>
+    <string name="login_error_rate_limit">Muitas tentativas. Aguarde antes de tentar novamente.</string>
+    <string name="login_error_network">Erro de rede. Verifique sua conexão.</string>
+
+    <!-- Devices -->
+    <string name="devices_title">Dispositivos</string>
+    <string name="devices_error_load">Falha ao carregar dispositivos.</string>
+    <string name="devices_error_delete">Falha ao excluir dispositivo.</string>
+    <string name="devices_delete_success">Dispositivo '%1$s' excluído com sucesso.</string>
+    <string name="devices_error_load_detail">Falha ao carregar detalhes do dispositivo.</string>
+    <string name="devices_error_create">Falha ao criar dispositivo.</string>
+    <string name="devices_error_update">Falha ao atualizar dispositivo.</string>
+    <string name="devices_empty_title">Nenhum dispositivo no inventário</string>
+    <string name="devices_empty_subtitle">Dispositivos aparecem aqui após serem aprovados na fila de staging, ou podem ser cadastrados manualmente.</string>
+    <string name="devices_create_button">Cadastrar Dispositivo</string>
+
+    <!-- Validation -->
+    <string name="validation_hostname_required">Nome do host é obrigatório.</string>
+    <string name="validation_device_type_required">Tipo de dispositivo é obrigatório.</string>
+    <string name="validation_hostname_empty">Nome do host não pode ser vazio.</string>
+
+    <!-- Staging -->
+    <string name="staging_title">Staging</string>
+    <string name="staging_header">Fila de Staging</string>
+    <string name="staging_subtitle">Dispositivos não verificados descobertos na rede aguardando aprovação</string>
+    <string name="staging_error_load">Falha ao carregar dispositivos em staging.</string>
+    <string name="staging_approve_success">Dispositivo '%1$s' aprovado com sucesso.</string>
+    <string name="staging_dismiss_success">Dispositivo '%1$s' descartado com sucesso.</string>
+    <string name="staging_error_approve">Falha ao aprovar dispositivo.</string>
+    <string name="staging_error_dismiss">Falha ao descartar dispositivo.</string>
+    <string name="staging_empty_title">Nenhum dispositivo na fila de staging</string>
+    <string name="staging_empty_subtitle">Dispositivos descobertos automaticamente aparecem aqui para revisão. Configure uma fonte de descoberta e execute um scan para começar.</string>
+    <string name="staging_configure_discovery">Configurar Descoberta</string>
+    <string name="staging_dismiss_button">Descartar</string>
+
+    <!-- Subnets -->
+    <string name="subnets_title">Sub-redes</string>
+    <string name="subnets_error_load">Falha ao carregar sub-redes.</string>
+    <string name="subnets_error_create">Falha ao criar sub-rede.</string>
+    <string name="subnets_detected_interfaces_title">Interfaces detectadas</string>
+    <string name="subnets_detected_interfaces_subtitle">Interfaces de rede encontradas neste servidor. Adicione como sub-rede para iniciar a varredura.</string>
+    <string name="subnets_fill_from_interface">Preencher a partir de interface detectada</string>
+    <string name="subnets_empty_title">Nenhuma subrede cadastrada</string>
+    <string name="subnets_empty_subtitle">Subredes definem as faixas de rede onde a descoberta automática de dispositivos será executada.</string>
+    <string name="subnets_create_button">Cadastrar Subrede</string>
+    <string name="validation_subnet_name_required">Nome da sub-rede é obrigatório.</string>
+    <string name="validation_cidr_required">CIDR é obrigatório.</string>
+    <string name="validation_cidr_invalid">Formato de CIDR inválido (ex: 192.168.1.0/24).</string>
+    <string name="validation_vlan_invalid">VLAN ID deve ser um número entre 1 e 4094.</string>
+    <string name="validation_gateway_invalid">Endereço IP de Gateway inválido.</string>
+
+    <!-- Discovery -->
+    <string name="discovery_title">Fontes de Descoberta</string>
+    <string name="discovery_subtitle">Gerencie as fontes de varredura automática de rede</string>
+    <string name="discovery_create_button">+ Nova Fonte</string>
+    <string name="discovery_error_load">Falha ao carregar fontes de descoberta.</string>
+    <string name="discovery_error_create">Falha ao criar fonte de descoberta.</string>
+    <string name="discovery_error_delete">Falha ao excluir fonte de descoberta.</string>
+    <string name="discovery_error_trigger">Falha ao disparar varredura.</string>
+    <string name="discovery_error_run_in_progress">Esta fonte já está em execução. A lista se atualiza quando ela terminar.</string>
+    <string name="discovery_run_triggered">Varredura disparada com sucesso.</string>
+    <string name="discovery_empty_title">Nenhuma fonte de descoberta configurada</string>
+    <string name="discovery_empty_subtitle">Fontes de descoberta escaneiam sua rede automaticamente para encontrar dispositivos. Crie sua primeira fonte para começar.</string>
+    <string name="discovery_empty_cta">Criar Fonte de Descoberta</string>
+    <string name="discovery_action_run">Executar</string>
+    <string name="discovery_action_delete">Excluir</string>
+    <string name="discovery_source_enabled">Fonte habilitada</string>
+    <string name="validation_discovery_name_required">Nome da fonte de descoberta é obrigatório.</string>
+    <string name="discovery_type_icmp_sweep">ICMP Ping</string>
+    <string name="discovery_type_arp_sweep">Varredura ARP</string>
+    <string name="discovery_type_mdns">mDNS</string>
+    <string name="discovery_type_proxmox">Proxmox</string>
+    <string name="discovery_type_docker">Docker</string>
+    <string name="discovery_type_unifi">UniFi</string>
+    <string name="collector_section_network">Varredura de Rede</string>
+    <string name="collector_section_providers">Provedores de Infraestrutura</string>
+    <string name="discovery_validation_collector_required">Selecione pelo menos um coletor de descoberta.</string>
+    <string name="collector_multi_selection_hint">Selecione um ou mais coletores para executar nesta fonte de descoberta</string>
+    <string name="discovery_collectors_label">Coletores de Descoberta</string>
+    <string name="collector_name_icmp_sweep">ICMP Ping</string>
+    <string name="collector_name_arp_sweep">Varredura ARP</string>
+    <string name="collector_name_mdns">mDNS / Bonjour</string>
+    <string name="collector_name_reverse_dns">DNS Reverso</string>
+    <string name="collector_name_snmp">SNMP</string>
+    <string name="collector_name_proxmox">Proxmox VE</string>
+    <string name="collector_name_docker">Docker</string>
+    <string name="collector_name_unifi">UniFi</string>
+    <string name="create_discovery_source_subtitle">Configure uma fonte para varredura automática de dispositivos na rede</string>
+    <string name="create_discovery_source_name_label">Nome da Fonte</string>
+    <string name="create_discovery_source_cidr_label">CIDR Alvo (ex: 192.168.1.0/24)</string>
+    <string name="create_discovery_source_schedule_label">Agendamento</string>
+    <string name="create_discovery_source_enabled_label">Fonte habilitada</string>
+    <string name="create_discovery_source_submit">Criar Fonte</string>
+    <string name="create_discovery_source_submitting">Criando...</string>
+    <string name="schedule_preset_manual">Manual</string>
+    <string name="schedule_preset_5min">5 min</string>
+    <string name="schedule_preset_15min">15 min</string>
+    <string name="schedule_preset_1hour">1 hora</string>
+    <string name="schedule_preset_6hours">6 horas</string>
+    <string name="schedule_preset_daily">Diário</string>
+    <string name="schedule_preset_custom">Personalizado</string>
+    <string name="schedule_custom_cron_label">Expressão Cron</string>
+    <string name="schedule_custom_cron_helper">Formato cron de 5 campos</string>
+
+    <!-- Auth / Onboarding -->
+    <string name="onboarding_title">Configuração Inicial</string>
+    <string name="onboarding_subtitle">Crie sua conta de administrador</string>
+    <string name="onboarding_full_name">Nome Completo</string>
+    <string name="onboarding_email">E-mail</string>
+    <string name="onboarding_username">Usuário</string>
+    <string name="onboarding_password">Senha</string>
+    <string name="onboarding_password_hint">Deve ter pelo menos 12 caracteres</string>
+    <string name="onboarding_confirm_password">Confirmar Senha</string>
+    <string name="onboarding_button">Concluir Configuração</string>
+    <string name="onboarding_setting_up">Configurando...</string>
+    <string name="validation_username_min">Usuário deve ter pelo menos 3 caracteres.</string>
+    <string name="validation_email_invalid">E-mail deve conter @.</string>
+    <string name="validation_password_min">Senha deve ter pelo menos 12 caracteres.</string>
+    <string name="validation_password_mismatch">As senhas não conferem.</string>
+    <string name="onboarding_error_generic">Falha na configuração inicial.</string>
+
+    <!-- Topology -->
+    <string name="topology_title">Topologia de Rede</string>
+    <string name="topology_subtitle">Visualização interativa da topologia em grafo</string>
+    <string name="topology_empty">Nenhum dispositivo descoberto ainda</string>
+    <string name="topology_empty_title">Topologia Vazia</string>
+    <string name="topology_empty_subtitle">O mapa de topologia é gerado a partir dos dispositivos no inventário. Cadastre ou configure uma fonte de descoberta para visualizar as conexões.</string>
+    <string name="topology_configure_discovery">Configurar Fonte de Descoberta</string>
+    <string name="topology_reset_view">Resetar Visão</string>
+    <string name="topology_refresh">Atualizar</string>
+    <string name="topology_retry">Tentar novamente</string>
+    <string name="topology_close">Fechar</string>
+    <string name="topology_error_load">Falha ao carregar topologia de rede.</string>
+    <string name="topology_preview_router">Prévia Roteador</string>
+    <string name="topology_preview_switch">Prévia Switch</string>
+    <string name="topology_preview_server">Prévia Servidor</string>
+    <string name="topology_toolbar_pointer_mode">Modo Ponteiro / Seleção</string>
+    <string name="topology_toolbar_hand_mode">Modo Mão / Navegação</string>
+    <string name="topology_toolbar_zoom_out">Diminuir Zoom</string>
+    <string name="topology_toolbar_zoom_in">Aumentar Zoom</string>
+    <string name="topology_toolbar_reset_zoom">Ajustar Zoom à Tela</string>
+    <string name="topology_toolbar_toggle_subnets">Alternar Agrupamento de Sub-redes</string>
+    <string name="topology_toolbar_auto_layout">Auto-organização por Forças</string>
+    <string name="topology_inspector_node_id">ID: %1$s</string>
+    <string name="topology_inspector_close_sheet">Fechar Painel do Inspetor</string>
+    <string name="topology_inspector_network_identity">Identidade de Rede</string>
+    <string name="topology_inspector_hostname">Nome do Host</string>
+    <string name="topology_inspector_ip_address">Endereço IP</string>
+    <string name="topology_inspector_mac_address">Endereço MAC</string>
+    <string name="topology_inspector_subnet_id">ID da Sub-rede</string>
+    <string name="topology_inspector_specs_status">Especificações e Status</string>
+    <string name="topology_inspector_device_type">Tipo de Dispositivo</string>
+    <string name="topology_inspector_status">Status</string>
+    <string name="topology_inspector_interfaces_health">Interfaces Ativas e Saúde</string>
+    <string name="topology_inspector_interfaces">Interfaces</string>
+    <string name="topology_inspector_interfaces_sample">eth0 (ativa), eth1 (standby)</string>
+    <string name="topology_inspector_icmp_latency">Latência de Ping ICMP</string>
+    <string name="topology_inspector_discovery_provenance">Origem da Descoberta</string>
+    <string name="topology_inspector_discovery_provenance_value">SNMP v2c / Descoberta LLDP</string>
+    <string name="topology_inspector_trigger_scan">Disparar Varredura Ativa</string>
+    <string name="topology_inspector_edit_metadata">Editar Metadados</string>
+    <string name="topology_inspector_edit_device_metadata">Editar Metadados do Dispositivo</string>
+
+    <!-- Dashboard Auto-Setup -->
+    <string name="dashboard_auto_setup_title">Redes Locais Detectadas</string>
+    <string name="dashboard_auto_setup_desc">Detectamos interfaces de rede ativas no servidor. Configure a descoberta automática com 1 clique.</string>
+    <string name="dashboard_auto_setup_start">Configurar e Iniciar Varredura</string>
+    <string name="dashboard_auto_setup_manual">Configuração Manual</string>
+    <string name="dashboard_auto_setup_dismiss">Agora não</string>
+    <string name="dashboard_auto_setup_creating_subnets">Criando sub-redes...</string>
+    <string name="dashboard_auto_setup_creating_sources">Configurando descoberta...</string>
+    <string name="dashboard_auto_setup_scanning">Escaneando redes ativas...</string>
+    <string name="dashboard_auto_setup_completed">Varredura concluída! %1$d dispositivos encontrados.</string>
+    <string name="dashboard_auto_setup_view_staging">Ver na Fila de Staging</string>
+
+    <!-- Command Palette -->
+    <string name="command_palette_category_acoes">Ações Rápidas</string>
+    <string name="command_palette_category_dispositivos">Dispositivos</string>
+    <string name="command_palette_category_subredes">Sub-redes</string>
+    <string name="command_palette_category_navegacao">Navegação</string>
+    <string name="command_palette_search_placeholder">Buscar dispositivos, sub-redes, ações...</string>
+    <string name="command_palette_close_label">Fechar paleta de comandos</string>
+    <string name="command_palette_empty">Nenhum item disponível.</string>
+    <string name="command_palette_empty_query">Nenhum resultado encontrado para "%1$s"</string>
+
+    <!-- Dynamic Titles -->
+    <string name="device_detail_title">Detalhe do Dispositivo</string>
+    <string name="create_device_title">Novo Dispositivo</string>
+    <string name="edit_device_title">Editar Dispositivo</string>
+    <string name="create_subnet_title">Nova Sub-rede</string>
+    <string name="create_discovery_source_title">Nova Fonte de Descoberta</string>
+
+    <!-- TopBar -->
+    <string name="topbar_system_healthy">Sistema saudável</string>
+    <string name="topbar_system_unhealthy">Sistema não saudável</string>
+    <string name="topbar_restart_tour">Refazer Tour Guiado</string>
+    <string name="topbar_restart_tour_button_cd">Refazer Tour Guiado</string>
+    <string name="topbar_tour_icon_cd">Ícone do tour</string>
+    <string name="topbar_search_placeholder">Buscar...</string>
+    <string name="topbar_search_button_cd">Botão de busca</string>
+    <string name="topbar_search_icon_cd">Ícone de busca</string>
+    <string name="topbar_search_tooltip">Buscar infraestrutura (Cmd+K / Ctrl+K)</string>
+    <string name="topbar_search_shortcut_cd">Tecla de atalho da busca K</string>
+    <string name="topbar_search_shortcut_icon_cd">Ícone de atalho de teclado</string>
+    <string name="topbar_sse_live">SSE em tempo real</string>
+    <string name="topbar_sse_disconnected">Desconectado</string>
+    <string name="topbar_sse_status_connected">Status do SSE: Conectado</string>
+    <string name="topbar_sse_status_disconnected">Status do SSE: Desconectado</string>
+    <string name="topbar_sse_tooltip_active">Conexão SSE em tempo real ativa</string>
+    <string name="topbar_sse_tooltip_disconnected">SSE em tempo real desconectado</string>
+
+    <!-- NavRail -->
+    <string name="navrail_collapse_menu">Recolher menu</string>
+    <string name="navrail_expand_menu">Expandir menu</string>
+
+    <!-- Staging Screen -->
+    <string name="staging_dismiss_error_prefix">Erro ao descartar: %1$s\n\nDeseja tentar novamente?</string>
+    <string name="staging_dismiss_confirm_message">Tem certeza que deseja descartar o dispositivo '%1$s' da fila de staging?</string>
+    <string name="staging_dismiss_dialog_title">Descartar Dispositivo em Staging</string>
+    <string name="staging_dismiss_processing">Descartando...</string>
+    <string name="staging_dismiss_action">Descartar</string>
+    <string name="staging_retry">Tentar Novamente</string>
+    <string name="staging_col_hostname">Hostname</string>
+    <string name="staging_col_ip">Endereço IP</string>
+    <string name="staging_col_mac">MAC</string>
+    <string name="staging_col_type">Tipo</string>
+    <string name="staging_col_status">Status</string>
+    <string name="staging_col_actions">Ações</string>
+    <string name="staging_action_processing">Processando...</string>
+    <string name="staging_action_approve">Aprovar</string>
+    <string name="staging_tag_previously_deleted">Previamente Deletado</string>
+    <string name="staging_value_empty">-</string>
+
+    <!-- Device List Screen -->
+    <string name="devices_search_placeholder">Buscar por hostname...</string>
+    <string name="devices_delete_dialog_title">Excluir Dispositivo</string>
+    <string name="devices_delete_confirm_message">Tem certeza que deseja excluir o dispositivo '%1$s'? Esta ação marca o dispositivo como excluído.</string>
+    <string name="devices_delete_error_retry">Erro ao excluir: %1$s\n\nTem certeza que deseja tentar novamente?</string>
+    <string name="devices_delete_processing">Excluindo...</string>
+    <string name="devices_delete_action">Excluir</string>
+    <string name="devices_subtitle">Gerencie os ativos de infraestrutura da rede</string>
+    <string name="devices_new_button">+ Novo Dispositivo</string>
+    <string name="devices_retry">Tentar Novamente</string>
+    <string name="devices_col_hostname">Hostname</string>
+    <string name="devices_col_ip">IP</string>
+    <string name="devices_col_type">Tipo</string>
+    <string name="devices_col_status">Status</string>
+    <string name="devices_col_actions">Ações</string>
+    <string name="devices_action_view">Ver</string>
+    <string name="devices_action_edit">Editar</string>
+    <string name="devices_action_delete">Excluir</string>
+
+    <!-- Device Detail Screen -->
+    <string name="device_detail_delete_dialog_title">Excluir Dispositivo</string>
+    <string name="device_detail_delete_confirm">Deseja realmente excluir o dispositivo '%1$s'?</string>
+    <string name="device_detail_delete_processing">Excluindo...</string>
+    <string name="device_detail_delete_action">Excluir</string>
+    <string name="device_detail_back">Voltar</string>
+    <string name="device_detail_edit">Editar</string>
+    <string name="device_detail_id">ID: %1$s</string>
+    <string name="device_detail_main_info">Informações Principais</string>
+    <string name="device_detail_hostname">Hostname</string>
+    <string name="device_detail_ip">Endereço IP</string>
+    <string name="device_detail_mac">Endereço MAC</string>
+    <string name="device_detail_type">Tipo de Dispositivo</string>
+    <string name="device_detail_status">Status</string>
+    <string name="device_detail_hardware">Hardware &amp; Fabricante</string>
+    <string name="device_detail_manufacturer">Fabricante</string>
+    <string name="device_detail_model">Modelo</string>
+    <string name="device_detail_serial">Número de Série</string>
+    <string name="device_detail_created_at">Criado em</string>
+    <string name="device_detail_updated_at">Atualizado em</string>
+    <string name="device_detail_metadata">Metadados</string>
+
+    <!-- Create / Edit Device Screens -->
+    <string name="create_device_header_title">Novo Dispositivo</string>
+    <string name="create_device_header_subtitle">Cadastre um novo ativo no inventário da rede</string>
+    <string name="create_device_form_title">Dados do Dispositivo</string>
+    <string name="create_device_hostname_label">Hostname</string>
+    <string name="create_device_ip_label">Endereço IP (ex: 192.168.1.1)</string>
+    <string name="create_device_mac_label">Endereço MAC (ex: 00:11:22:33:44:55)</string>
+    <string name="create_device_type_label">Tipo de Dispositivo</string>
+    <string name="create_device_custom_type">Outro</string>
+    <string name="create_device_custom_type_label">Tipo Personalizado</string>
+    <string name="create_device_custom_type_placeholder">ex: load_balancer</string>
+    <string name="create_device_submit_button">Salvar Dispositivo</string>
+    <string name="create_device_back_button">Voltar</string>
+    <string name="create_device_cancel_button">Cancelar</string>
+    <string name="device_type_router">Roteador</string>
+    <string name="device_type_switch">Switch</string>
+    <string name="device_type_server">Servidor</string>
+    <string name="device_type_firewall">Firewall</string>
+    <string name="device_type_access_point">Access Point</string>
+    <string name="device_type_iot">IoT</string>
+    <string name="device_type_host">Host</string>
+    <string name="device_type_other">Outro</string>
+    <string name="edit_device_header_title">Editar Dispositivo</string>
+    <string name="edit_device_header_subtitle">Atualize as informações do ativo ID: %1$s</string>
+    <string name="edit_device_form_title">Dados do Dispositivo</string>
+    <string name="edit_device_submit_button">Salvar Alterações</string>
+    <string name="ip_assignment_label">Atribuição do IP</string>
+    <string name="ip_assignment_unknown">Desconhecida</string>
+    <string name="ip_assignment_dynamic">DHCP dinâmico</string>
+    <string name="ip_assignment_reserved">Reservado no DHCP</string>
+    <string name="ip_assignment_static">Estático</string>
+    <string name="edit_device_status_label">Status</string>
+    <string name="edit_device_status_active">Ativo</string>
+    <string name="edit_device_status_inactive">Inativo</string>
+    <string name="edit_device_status_maintenance">Manutenção</string>
+
+    <!-- Discovery List Screen -->
+    <string name="discovery_new_button">+ Nova Fonte</string>
+    <string name="discovery_delete_dialog_title">Excluir Fonte de Descoberta</string>
+    <string name="discovery_delete_confirm_message">Tem certeza que deseja excluir a fonte '%1$s'? Os agendamentos associados serão removidos.</string>
+    <string name="discovery_col_name">Nome</string>
+    <string name="discovery_col_type">Tipo</string>
+    <string name="discovery_col_cidr">CIDR</string>
+    <string name="discovery_targets_more">+%1$d</string>
+    <string name="discovery_targets_label">Alvos da varredura</string>
+    <string name="discovery_targets_add_subnet">Adicionar sub-redes cadastradas</string>
+    <string name="discovery_targets_add_cidr">Adicionar CIDR</string>
+    <string name="discovery_targets_host_count">%1$d de %2$d endereços</string>
+    <string name="discovery_target_subnet_deleted">Sub-rede excluída — remova este alvo</string>
+    <string name="discovery_target_remove">Remover alvo %1$s</string>
+    <string name="error_targets_required">Adicione ao menos um alvo para a varredura de rede.</string>
+    <string name="error_target_invalid">CIDR inválido: use um bloco IPv4 de no máximo /16 (ex: 192.168.1.0/24).</string>
+    <string name="error_targets_overlap">Este alvo coincide ou se sobrepõe a outro alvo da fonte.</string>
+    <string name="error_targets_too_large">Os alvos somam mais de 65.536 endereços, o limite de uma fonte.</string>
+    <string name="error_targets_too_many">Uma fonte pode ter no máximo 32 alvos.</string>
+    <string name="error_target_subnet_not_found">Um alvo aponta para uma sub-rede que não existe mais. Remova-o para salvar.</string>
+    <string name="discovery_col_schedule">Agendamento</string>
+    <string name="discovery_col_status">Status</string>
+    <string name="discovery_col_actions">Ações</string>
+    <string name="discovery_action_execute">Executar</string>
+    <string name="discovery_schedule_manual">Manual</string>
+
+    <!-- Subnets & Create Subnet Screens -->
+    <string name="subnets_subtitle">Gerencie as faixas de rede e configurações de varredura</string>
+    <string name="subnets_new_button">+ Nova Sub-rede</string>
+    <string name="subnets_col_name">Nome</string>
+    <string name="subnets_col_cidr">CIDR</string>
+    <string name="subnets_col_vlan">VLAN ID</string>
+    <string name="subnets_col_gateway">Gateway</string>
+    <string name="subnets_col_auto_discovery">Auto-Descoberta</string>
+    <string name="subnets_col_description">Descrição</string>
+    <string name="subnets_detected_interfaces_desc">Interfaces de rede encontradas neste servidor. Adicione como sub-rede para iniciar a varredura.</string>
+    <string name="subnets_detected_interface_add">Adicionar</string>
+    <string name="create_subnet_header_title">Nova Sub-rede</string>
+    <string name="create_subnet_header_subtitle">Cadastre uma nova faixa de sub-rede para segmentação e varredura de ativos</string>
+    <string name="create_subnet_name_label">Nome da Sub-rede</string>
+    <string name="create_subnet_cidr_label">CIDR (ex: 192.168.1.0/24)</string>
+    <string name="create_subnet_vlan_label">VLAN ID (Opcional)</string>
+    <string name="create_subnet_gateway_label">Gateway IP (Opcional)</string>
+    <string name="create_subnet_description_label">Descrição (Opcional)</string>
+    <string name="create_subnet_discovery_toggle">Habilitar Varredura Automática de Descoberta</string>
+    <string name="create_subnet_suggestions_toggle">Preencher a partir de interface detectada</string>
+    <string name="create_subnet_submitting">Cadastrando...</string>
+    <string name="create_subnet_submit">Cadastrar Sub-rede</string>
+
+    <!-- Design System Chips -->
+    <string name="chip_integration_coming_soon">Em breve</string>
+
+    <!-- T07: formulario multi-provedor e teste de conexao -->
+    <string name="provider_section_config">Configuração do provedor</string>
+    <string name="provider_credential_label">Usar credencial armazenada</string>
+    <string name="provider_credential_none">Informar credenciais neste plano</string>
+    <string name="provider_field_proxmox_api_url">URL da API</string>
+    <string name="provider_field_proxmox_token_id">ID do token</string>
+    <string name="provider_field_proxmox_token_secret">Segredo do token</string>
+    <string name="provider_field_proxmox_tls_verify">Verificar certificado TLS</string>
+    <string name="provider_field_docker_socket_path">Caminho do socket</string>
+    <string name="provider_field_docker_tcp_url">URL TCP</string>
+    <string name="provider_field_docker_tls_ca">Certificado da CA (TLS)</string>
+    <string name="provider_field_docker_tls_cert">Certificado do cliente (TLS)</string>
+    <string name="provider_field_docker_tls_key">Chave do cliente (TLS)</string>
+    <string name="provider_test_connection">Testar conexão</string>
+    <string name="provider_test_connection_testing">Testando…</string>
+    <string name="provider_test_connection_ok">Conexão estabelecida</string>
+    <string name="provider_test_connection_failed">Não foi possível conectar</string>
+    <string name="provider_validation_field_required">Preencha os campos obrigatórios do provedor.</string>
+    <string name="provider_validation_docker_endpoint_required">Informe o caminho do socket ou a URL TCP do Docker.</string>
+    <string name="provider_docker_endpoint_hint">Preencha o socket para um daemon local, ou a URL TCP para um remoto.</string>
+    <!-- T08: estado de energia e conteinerizacao no grafo -->
+    <string name="power_state_running">Em execução</string>
+    <string name="power_state_stopped">Parado</string>
+    <string name="power_state_paused">Pausado</string>
+    <string name="topology_hosted_on">Hospedado em</string>
+    <string name="topology_inspector_power_state">Estado de energia</string>
+    <string name="device_detail_power_state">Estado de energia</string>
+    <string name="subnet_chips_empty">Nenhuma sub-rede cadastrada para sugestão.</string>
+
+    <!-- Collector and Provider Tooltips -->
+    <string name="tooltip_collector_icmp">Envia pings para cada endereço da faixa e registra quem responde. Rápido, mas hosts com firewall podem não aparecer.</string>
+    <string name="tooltip_collector_arp">Consulta a tabela ARP para descobrir dispositivos pelo endereço físico. Só enxerga a rede local.</string>
+    <string name="tooltip_collector_mdns">Escuta anúncios de serviços na rede local. Encontra o que se identifica sozinho, como impressoras, TVs e NAS.</string>
+    <string name="tooltip_collector_reverse_dns">Consulta o DNS para traduzir cada IP encontrado em um nome de host.</string>
+    <string name="tooltip_collector_snmp">Consulta switches, roteadores e servidores que expõem SNMP para obter nome, modelo e interfaces.</string>
+    <string name="tooltip_provider_proxmox">Conecta na API do Proxmox e importa nós do cluster, VMs QEMU e containers LXC, com CPU, memória e estado de energia.</string>
+    <string name="tooltip_provider_docker">Conecta no daemon Docker e importa o host e todos os containers, inclusive os parados, com portas e redes.</string>
+
+    <!-- Form Drafts -->
+    <string name="draft_restored_notice">Rascunho anterior restaurado automaticamente.</string>
+    <string name="draft_restored_notice_secrets">Rascunho restaurado. Por segurança, senhas e chaves não foram salvas e devem ser inseridas novamente.</string>
+    <string name="provider_tab_has_errors">Contém erros</string>
+    <string name="legend_required_fields">Os campos marcados com * são obrigatórios.</string>
+
+    <!-- Danger Zone & Impact Dialog & Overflow Menu -->
+    <string name="danger_zone_title">Zona de Risco</string>
+    <string name="danger_zone_delete_button">Excluir %1$s</string>
+    <string name="danger_zone_device_description">Este dispositivo será movido para o estado excluído. Ele deixará de ser monitorado ativamente.</string>
+    <string name="danger_zone_subnet_description">Esta sub-rede será removida da listagem ativa. Dispositivos e IPs observados não serão excluídos.</string>
+    <string name="danger_zone_discovery_source_description">Esta fonte será removida da listagem ativa. Os dispositivos já descobertos permanecerão no inventário.</string>
+    <string name="impact_dialog_title">Confirmar Exclusão</string>
+    <string name="impact_dialog_affected_devices">%1$d dispositivo(s) afetado(s)</string>
+    <string name="impact_dialog_collectors_halted">%1$d coletor(es) será(ão) interrompido(s)</string>
+    <string name="impact_dialog_confirm_button">Confirmar Exclusão</string>
+    <string name="impact_dialog_cancel_button">Cancelar</string>
+    <string name="impact_dialog_loading">Calculando impacto…</string>
+    <string name="row_overflow_menu_content_description">Mais opções</string>
+    <string name="row_overflow_menu_edit">Editar</string>
+    <string name="row_overflow_menu_delete">Excluir</string>
+
+    <!-- Edit Subnet -->
+    <string name="edit_subnet_title">Editar Sub-rede</string>
+    <string name="edit_subnet_header_title">Editar Sub-rede</string>
+    <string name="edit_subnet_header_subtitle">Modifique os parâmetros da faixa de sub-rede e configurações de varredura</string>
+    <string name="edit_subnet_form_title">Dados da Sub-rede</string>
+    <string name="edit_subnet_submit_button">Salvar Alterações</string>
+    <string name="edit_subnet_submitting">Salvando…</string>
+    <string name="edit_subnet_error_load">Falha ao carregar sub-rede.</string>
+    <string name="edit_subnet_error_update">Falha ao atualizar sub-rede.</string>
+    <string name="error_subnet_conflict">Conflito de sub-rede: já existe uma sub-rede ativa com esta faixa.</string>
+    <string name="error_gateway_not_contained">O gateway IP deve pertencer ao bloco CIDR informado.</string>
+    <string name="edit_subnet_impact_title">Aviso de Impacto no Bloco CIDR</string>
+    <string name="edit_subnet_impact_warning">A alteração da faixa CIDR deixará %1$d dispositivo(s) fora da nova sub-rede. Deseja prosseguir com a alteração?</string>
+    <string name="delete_subnet_dialog_title">Excluir Sub-rede</string>
+    <string name="delete_subnet_confirm_message">Tem certeza de que deseja excluir a sub-rede "%1$s"? Esta ação removerá a sub-rede da listagem ativa.</string>
+    <string name="delete_subnet_impact_devices">%1$d dispositivo(s) contido(s)</string>
+    <string name="delete_subnet_impact_edges">%1$d aresta(s) de topologia vinculada(s)</string>
+    <string name="delete_subnet_impact_sources">%1$d fonte(s) de descoberta varrendo esta sub-rede: %2$s. As fontes são mantidas e este alvo será ignorado nas próximas execuções.</string>
+    <string name="delete_subnet_success">Sub-rede "%1$s" excluída com sucesso.</string>
+    <string name="delete_subnet_error">Falha ao excluir sub-rede.</string>
+
+    <!-- Edit Discovery Source -->
+    <string name="edit_discovery_source_title">Editar Fonte de Descoberta</string>
+    <string name="edit_discovery_source_header_title">Editar Fonte de Descoberta</string>
+    <string name="edit_discovery_source_header_subtitle">Modifique os parâmetros da fonte de descoberta e suas credenciais</string>
+    <string name="edit_discovery_source_form_title">Configuração da Fonte</string>
+    <string name="edit_discovery_source_name_label">Nome da Fonte</string>
+    <string name="edit_discovery_source_schedule_label">Agendamento Cron (Opcional)</string>
+    <string name="edit_discovery_source_secret_hint">Deixe em branco para manter a credencial atual</string>
+    <string name="edit_discovery_source_secret_configured">Credencial já configurada</string>
+    <string name="edit_discovery_source_target_changed_warning">O host/URL de destino foi alterado. Informe novamente a credencial para confirmar.</string>
+    <string name="error_secret_required_on_target_change">O destino foi alterado. Informe a credencial novamente para continuar.</string>
+    <string name="edit_discovery_source_submit_button">Salvar Alterações</string>
+    <string name="edit_discovery_source_submitting">Salvando…</string>
+    <string name="edit_discovery_source_success">Fonte de descoberta atualizada com sucesso.</string>
+    <string name="edit_discovery_source_error_update">Falha ao atualizar fonte de descoberta.</string>
+    <string name="edit_discovery_source_error_load">Falha ao carregar fonte de descoberta.</string>
+    <string name="edit_discovery_source_test_unsaved_warning">Salve as alterações para testar a nova configuração</string>
+    <string name="device_discovery_source_inactive">Origem inativa</string>
+    <string name="delete_discovery_source_dialog_title">Excluir Fonte de Descoberta</string>
+    <string name="delete_discovery_source_confirm_message">Tem certeza de que deseja excluir a fonte "%1$s"? Seus coletores e agendamentos serão desativados.</string>
+    <string name="delete_discovery_source_impact_collectors">%1$d coletor(es) a desativar</string>
+    <string name="delete_discovery_source_impact_devices">%1$d dispositivo(s) associado(s)</string>
+    <string name="delete_discovery_source_success">Fonte de descoberta "%1$s" excluída com sucesso.</string>
+    <string name="delete_discovery_source_error">Falha ao excluir fonte de descoberta.</string>
+    <string name="error_credential_in_use">Esta credencial está em uso por %1$d fonte(s) de descoberta ativa(s).</string>
+    <string name="subnet_addresses_title">Mapa de endereços</string>
+    <string name="subnet_addresses_hint">Cada quadro é um endereço da sub-rede (último octeto). Selecione um para ver quem o usa.</string>
+    <string name="subnet_addresses_free">Livres</string>
+    <string name="subnet_addresses_in_use">Em uso</string>
+    <string name="subnet_addresses_reserved">Reservados</string>
+    <string name="subnet_addresses_conflict">Conflitos</string>
+    <string name="subnet_addresses_gateway">Gateway da sub-rede</string>
+    <string name="subnet_addresses_nobody">Nenhum dispositivo usa este endereço.</string>
+    <string name="subnet_addresses_error_load">Não foi possível carregar o mapa de endereços.</string>
+
+    <string name="dns_records_title">Registros DNS</string>
+    <string name="dns_records_subtitle">Registros de nomes (A e CNAME) da rede local.</string>
+    <string name="dns_records_empty">Nenhum registro DNS encontrado.</string>
+    <string name="dns_records_loading">Carregando registros DNS…</string>
+    <string name="dns_records_error_load">Falha ao carregar registros DNS.</string>
+</resources>
+
+
+

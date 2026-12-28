@@ -2,6 +2,8 @@
 backend/bin/
 backend/coverage.out
 backend/coverage.html
+backend/cmd/api/static/*
+!backend/cmd/api/static/.gitkeep
 *.test
 *.out
 *.exe
@@ -24,6 +26,9 @@ frontend/.gradle/
 .gradle/
 build/
 node_modules/
+frontend/e2e/node_modules/
+frontend/e2e/playwright-report/
+frontend/e2e/test-results/
 
 # IDE & OS
 .DS_Store
@@ -31,3 +36,10 @@ node_modules/
 .vscode/
 *.swp
 *.swo
+
+# Debug artifacts
+*.patch
+*.diff
+*.log
+diff.txt
+log.txt
