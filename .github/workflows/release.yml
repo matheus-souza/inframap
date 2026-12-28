@@ -151,7 +151,7 @@ jobs:
             type=raw,value=latest,enable=${{ steps.release_tag.outputs.is_prerelease == 'false' }}
 
       - name: Build & Push Multi-Arch Container Image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Dockerfile
