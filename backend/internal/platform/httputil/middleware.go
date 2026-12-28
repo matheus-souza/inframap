@@ -4,6 +4,7 @@ import (
 	"context"
 	"log/slog"
 	"net/http"
+	"strings"
 
 	"github.com/google/uuid"
 )
@@ -57,8 +58,8 @@ func Recovery(logger *slog.Logger) func(http.Handler) http.Handler {
 					if logger != nil {
 						logger.Error("HTTP handler panic recovered",
 							slog.Any("panic", rec),
-							slog.String("request_id", GetRequestID(r)),
-							slog.String("path", r.URL.Path),
+							slog.String("request_id", sanitizeLogValue(GetRequestID(r))),
+							slog.String("path", sanitizeLogValue(r.URL.Path)),
 						)
 					}
 					WriteError(w, r, http.StatusInternalServerError, "INTERNAL_ERROR", "An unexpected server error occurred", nil)
@@ -67,4 +68,11 @@ func Recovery(logger *slog.Logger) func(http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 		})
 	}
+}
+
+// sanitizeLogValue removes CR and LF from a request value before it is logged,
+// so a client cannot forge log lines (go/log-injection).
+func sanitizeLogValue(v string) string {
+	v = strings.ReplaceAll(v, "\n", "")
+	return strings.ReplaceAll(v, "\r", "")
 }
