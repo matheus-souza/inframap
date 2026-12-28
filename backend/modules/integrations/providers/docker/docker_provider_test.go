@@ -566,7 +566,7 @@ func TestDockerProvider(t *testing.T) {
 func generateTestCertificates(t *testing.T) (caCertPEM, caKeyPEM, certPEM, keyPEM []byte) {
 	t.Helper()
 
-	caKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	caKey, err := rsa.GenerateKey(rand.Reader, 3072)
 	if err != nil {
 		t.Fatalf("failed to generate CA key: %v", err)
 	}
@@ -591,7 +591,7 @@ func generateTestCertificates(t *testing.T) (caCertPEM, caKeyPEM, certPEM, keyPE
 	caCertPEM = pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: caCertBytes})
 	caKeyPEM = pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(caKey)})
 
-	serverKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	serverKey, err := rsa.GenerateKey(rand.Reader, 3072)
 	if err != nil {
 		t.Fatalf("failed to generate server key: %v", err)
 	}
