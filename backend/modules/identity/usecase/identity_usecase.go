@@ -240,10 +240,14 @@ func (uc *DefaultIdentityUseCase) GetMe(ctx context.Context, token string) (*dto
 }
 
 func sanitizeLogInput(input string) string {
-	return strings.Map(func(r rune) rune {
+	cleaned := strings.Map(func(r rune) rune {
 		if r < 0x20 || r == 0x7F {
 			return -1
 		}
 		return r
 	}, input)
+	// strings.Map already drops CR and LF. The explicit replace makes the
+	// sanitization visible to CodeQL (go/log-injection).
+	cleaned = strings.ReplaceAll(cleaned, "\n", "")
+	return strings.ReplaceAll(cleaned, "\r", "")
 }
